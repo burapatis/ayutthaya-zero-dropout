@@ -1,0 +1,447 @@
+```html
+<!DOCTYPE html>
+<html lang="th" class="font-md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thailand Zero Dropout — จังหวัดพระนครศรีอยุธยา</title>
+  <meta name="description" content="ศูนย์กลางข้อมูล การติดตามช่วยเหลือรายกรณี และแลกเปลี่ยนเรียนรู้ โครงการขับเคลื่อนการแก้ไขปัญหาเด็กและเยาวชนนอกระบบการศึกษาให้กลายเป็นศูนย์ (Thailand Zero Dropout) จังหวัดพระนครศรีอยุธยา" />
+
+  <!-- Google Fonts: IBM Plex Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS, Chart.js, Lucide Icons CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- ==================== CUSTOM STYLES & A4 PRINT RULES ==================== -->
+  <style>
+    :root {
+      --color-navy: #0f294a;
+      --color-navy-dark: #091a32;
+      --color-terracotta: #b45309;
+      --color-gold: #d97706;
+      --color-emerald: #059669;
+      --color-bg-soft: #f8fafc;
+      --base-font-size: 16px;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif;
+    }
+
+    body {
+      background-color: var(--color-bg-soft);
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Accessibility & Font Scaling */
+    html.font-sm { --base-font-size: 14px; }
+    html.font-md { --base-font-size: 16px; }
+    html.font-lg { --base-font-size: 19px; }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 2px;
+    }
+
+    /* 2. Hero & Visual Components */
+    .hero-bg {
+      background: linear-gradient(135deg, #0f294a 0%, #163a66 60%, #1e3a5f 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(217, 119, 6, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .hover-lift {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(15, 41, 74, 0.12);
+    }
+
+    /* 3. Interactive Tabs & Filters */
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background-color: #0f294a;
+      color: #ffffff;
+      border-color: #0f294a;
+      box-shadow: 0 4px 10px -2px rgba(15, 41, 74, 0.25);
+    }
+
+    .filter-btn {
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background-color: #b45309;
+      color: #ffffff;
+      border-color: #b45309;
+    }
+
+    /* 4. Tables & Modal Backdrop */
+    .table-scroll::-webkit-scrollbar { height: 8px; }
+    .table-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .table-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+    }
+
+    /* ซ่อนส่วนหัวกระดาษและตารางสำหรับพิมพ์เมื่อดูบนหน้าจอปกติ */
+    .print-only {
+      display: none;
+    }
+
+    /* ========================================================================
+       5. Printable A4 Executive Brief Standards (@media print)
+       ======================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 15mm;
+      }
+
+      * {
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt !important;
+        line-height: 1.4 !important;
+      }
+
+      /* ซ่อนองค์ประกอบเว็บที่ไม่จำเป็นต่อเอกสารสรุปผู้บริหาร */
+      header,
+      footer,
+      .no-print,
+      #cms-modal,
+      #inno-modal,
+      #cms,
+      #innovations,
+      #committee,
+      #documents,
+      section.hero-bg {
+        display: none !important;
+      }
+
+      /* แสดงหัวกระดาษทางการ ตาราง 16 อำเภอ และท้ายกระดาษ */
+      .print-only {
+        display: block !important;
+      }
+
+      #dashboard {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      #dashboard .shadow-sm,
+      #dashboard .shadow {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+
+      /* จัด KPI Cards 4 กล่องให้อยู่แถวเดียวกันบนกระดาษ A4 */
+      #dashboard .kpi-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 8px !important;
+        margin-bottom: 14px !important;
+      }
+
+      /* จัดกราฟทั้ง 2 ตัวให้อยู่เคียงกันและพอดีความกว้างกระดาษ A4 */
+      #dashboard .charts-grid {
+        display: grid !important;
+        grid-template-columns: 7fr 5fr !important;
+        gap: 10px !important;
+      }
+
+      /* ป้องกันการ์ด ตาราง และกราฟถูกตัดครึ่งข้ามหน้า */
+      .print-header,
+      .print-table tr,
+      #dashboard .rounded-2xl,
+      canvas {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .print-table thead {
+        display: table-header-group;
+      }
+
+      #dashboard .h-80 {
+        height: 185px !important;
+      }
+
+      canvas {
+        max-width: 100% !important;
+        max-height: 180px !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ==================== 1. Top Accessibility Bar ==================== -->
+  <div class="bg-[#091a32] text-slate-200 text-xs py-2 px-4 border-b border-white/10 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i data-lucide="landmark" class="w-3.5 h-3.5 text-amber-400"></i>
+        <span>คณะกรรมการขับเคลื่อน Thailand Zero Dropout จังหวัดพระนครศรีอยุธยา</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 hidden sm:inline">ขนาดตัวอักษร:</span>
+        <button data-font-size="sm" class="px-2 py-0.5 rounded font-medium transition" title="ขนาดเล็ก">ก-</button>
+        <button data-font-size="md" class="px-2 py-0.5 rounded font-medium transition" title="ขนาดปกติ">ก</button>
+        <button data-font-size="lg" class="px-2 py-0.5 rounded font-medium transition" title="ขนาดใหญ่สำหรับผู้สูงอายุ">ก+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. Sticky Navigation Bar ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#0f294a] text-amber-400 flex items-center justify-center font-bold shadow">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-[#0f294a] text-base">Ayutthaya Zero Dropout</div>
+          <div class="text-xs text-amber-700 font-medium">จังหวัดพระนครศรีอยุธยา</div>
+        </div>
+      </a>
+
+      <!-- Desktop Menu (6 Sections) -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700" aria-label="เมนูหลัก">
+        <a href="#dashboard" class="hover:text-[#0f294a] transition">สถานการณ์จังหวัด</a>
+        <a href="#strategy" class="hover:text-[#0f294a] transition">แผนยุทธศาสตร์/KPI</a>
+        <a href="#cms" class="hover:text-[#0f294a] transition">ระบบช่วยรายกรณี</a>
+        <a href="#innovations" class="hover:text-[#0f294a] transition">พื้นที่ต้นแบบ</a>
+        <a href="#committee" class="hover:text-[#0f294a] transition">คณะกรรมการ</a>
+        <a href="#documents" class="hover:text-[#0f294a] transition">คลังเอกสาร</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button data-open-cms class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition inline-flex items-center gap-2">
+          <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">แจ้งพบเด็กนอกระบบ</span>
+          <span class="sm:hidden">แจ้งเบาะแส</span>
+        </button>
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="เปิดเมนู">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 text-sm font-medium shadow-md">
+      <a href="#dashboard" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">สถานการณ์จังหวัด (Dashboard)</a>
+      <a href="#strategy" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">แผนยุทธศาสตร์และตัวชี้วัด (ปีงบฯ 2570)</a>
+      <a href="#cms" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">ระบบช่วยเหลือรายกรณี (CMS)</a>
+      <a href="#innovations" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">คลังนวัตกรรมและพื้นที่ต้นแบบ</a>
+      <a href="#committee" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">โครงสร้างคณะกรรมการ (37 ตำแหน่ง)</a>
+      <a href="#documents" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">คลังเอกสารและฐานข้อมูล</a>
+    </div>
+  </header>
+
+  <!-- ==================== 3. Hero Section ==================== -->
+  <section class="hero-bg text-white py-16 lg:py-24 px-4 no-print">
+    <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-8">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-semibold mb-5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          Thailand Zero Dropout • จังหวัดพระนครศรีอยุธยา (16 อำเภอ)
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-5">
+          ไม่ทิ้งใครไว้ข้างหลัง:<br />
+          <span class="text-amber-400">พาเด็กและเยาวชนอยุธยา</span> กลับสู่การเรียนรู้ที่ใช่
+        </h1>
+        <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+          ศูนย์กลางข้อมูล การติดตามช่วยเหลือรายกรณี และการเรียนรู้ที่ยืดหยุ่นควบคู่การสร้างรายได้ระหว่างเรียน เพื่อให้เด็กและเยาวชนทุกคนในจังหวัดพระนครศรีอยุธยาได้รับโอกาสทางการศึกษาและพัฒนาศักยภาพตามความถนัดอย่างเสมอภาค
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <button data-open-cms class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition inline-flex items-center gap-2">
+            <i data-lucide="hand-helping" class="w-5 h-5"></i>
+            แจ้งพบเด็กนอกระบบ / ขอรับคำปรึกษา
+          </button>
+          <a href="#innovations" class="bg-white text-[#0f294a] hover:bg-slate-100 font-semibold px-6 py-3 rounded-xl shadow transition inline-flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-5 h-5 text-amber-600"></i>
+            ค้นหาแหล่งเรียนรู้ยืดหยุ่น
+          </a>
+          <a href="#dashboard" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium px-5 py-3 rounded-xl transition inline-flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+            ดูข้อมูลสถานการณ์จังหวัด
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 space-y-4">
+        <div class="text-xs font-semibold uppercase tracking-wider text-amber-300">ฐานอำนาจและกรอบการขับเคลื่อน</div>
+        <p class="text-sm text-slate-100 leading-relaxed">
+          ดำเนินการตามมติคณะรัฐมนตรีวันที่ 28 พฤษภาคม 2567 และ <strong>คำสั่งจังหวัดพระนครศรีอยุธยา ที่ 7505/2569</strong> ลงวันที่ 30 พฤศจิกายน 2569
+        </p>
+        <div class="pt-3 border-t border-white/15 grid grid-cols-2 gap-3 text-center">
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-2xl font-bold text-amber-300">37</div>
+            <div class="text-xs text-slate-200">ตำแหน่งคณะกรรมการฯ</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-2xl font-bold text-emerald-300">16</div>
+            <div class="text-xs text-slate-200">อำเภอเครือข่าย CMS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. Dashboard & Printable A4 Executive Brief ==================== -->
+  <section id="dashboard" class="py-16 px-4 max-w-7xl mx-auto">
+
+    <!-- หัวกระดาษทางการ (แสดงเฉพาะตอนพิมพ์ A4) -->
+    <div class="print-only print-header mb-5 pb-3 border-b-2 border-[#0f294a]">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold text-amber-800 uppercase tracking-wider">Executive Policy Brief • Thailand Zero Dropout</div>
+          <h1 class="text-lg font-bold text-[#0f294a] mt-0.5">
+            รายงานสรุปสถานการณ์เด็กและเยาวชนนอกระบบการศึกษา จังหวัดพระนครศรีอยุธยา
+          </h1>
+          <p class="text-xs text-slate-600 mt-1">
+            ตามคำสั่งจังหวัดพระนครศรีอยุธยา ที่ 7505/2569 ลงวันที่ 30 พฤศจิกายน 2569 (ครอบคลุมทั้ง 16 อำเภอ)
+          </p>
+        </div>
+        <div class="text-right text-xs text-slate-600 shrink-0">
+          <div><strong>ปีงบประมาณ:</strong> พ.ศ. 2570</div>
+          <div><strong>พิมพ์เมื่อ:</strong> <span id="print-timestamp">-</span></div>
+          <div id="print-data-mode" class="font-semibold text-amber-800 mt-0.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- หัวข้อและปุ่มดำเนินการ (ซ่อนเมื่อพิมพ์ A4) -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 no-print">
+      <div>
+        <span id="data-status-badge" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900 mb-2"></span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#0f294a]">สถานการณ์และแดชบอร์ดจังหวัดพระนครศรีอยุธยา</h2>
+        <p class="text-slate-600 text-sm mt-1">ยอดรวมจังหวัด ร้อยละ และกราฟคำนวณอัตโนมัติจากตัวแปร <code class="bg-slate-200 px-1.5 py-0.5 rounded text-xs">DISTRICTS_DATA</code></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+        <button id="btn-print-brief" type="button"
+          class="bg-[#0f294a] hover:bg-[#163a66] text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition inline-flex items-center gap-2">
+          <i data-lucide="printer" class="w-4 h-4 text-amber-400"></i>
+          พิมพ์สรุปผู้บริหาร (A4)
+        </button>
+
+        <a href="https://docs.google.com/spreadsheets/d/1TlLaXKgkkQlvxrQxczwCs1Mlqt1rVUEPtCBnTRBlTGk/edit"
+           target="_blank" rel="noopener noreferrer"
+           class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition inline-flex items-center gap-2">
+          <i data-lucide="table-2" class="w-4 h-4"></i>
+          เปิดฐานข้อมูล 16 อำเภอ (Google Sheets)
+        </a>
+      </div>
+    </div>
+
+    <!-- KPI Cards (4 Boxes) -->
+    <div class="kpi-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 mb-1">เป้าหมายตั้งต้นในระบบ TZD</div>
+        <div id="kpi-target" class="text-3xl font-bold text-[#0f294a]">-</div>
+        <div class="mt-2 text-xs text-emerald-700 font-medium" id="kpi-verified-sub">-</div>
+        <div class="mt-1 text-xs text-slate-500">อัตราการยืนยันตัวตน: <strong id="kpi-verified" class="text-slate-800">-</strong></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 mb-1">กลับสู่การเรียนรู้ / ฝึกอาชีพแล้ว</div>
+        <div id="kpi-returned" class="text-3xl font-bold text-emerald-600">-</div>
+        <div class="mt-2 text-xs text-slate-600" id="kpi-returned-sub">-</div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 mb-1">ได้รับแผนดูแลรายกรณี (CMS)</div>
+        <div id="kpi-cms" class="text-3xl font-bold text-amber-600">-</div>
+        <div class="mt-2 text-xs text-slate-600" id="kpi-cms-sub">-</div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 mb-1">พื้นที่ต้นแบบนำร่อง (Sandbox)</div>
+        <div id="kpi-sandbox" class="text-3xl font-bold text-indigo-700">-</div>
+        <div class="mt-2 text-xs text-slate-600" id="kpi-sandbox-sub">-</div>
+      </div>
+    </div>
+
+    <!-- Charts (2 Charts) -->
+    <div class="charts-grid grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-slate-900 mb-4">ความก้าวหน้าการดูแลช่วยเหลือจำแนกรายอำเภอ (16 อำเภอ)</h3>
+        <div class="h-80"><canvas id="districtChart"></canvas></div>
+      </div>
+      <div class="lg:col-span-4 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-slate-900 mb-4">สัดส่วนตาม 4 เส้นทางการเรียนรู้</h3>
+        <div class="h-80"><canvas id="pathwayChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ตารางสรุปรายอำเภอและท้ายกระดาษ (แสดงเฉพาะตอนพิมพ์ A4) -->
+    <div class="print-only mt-6">
+      <h3 class="text-sm font-bold text-[#0f294a] mb-2">
+        ตารางสรุปความก้าวหน้าการดำเนินงานจำแนกรายอำเภอ (16 อำเภอ)
+      </h3>
+      <table class="w-full border-collapse text-xs print-table">
+        <thead>
+          <tr class="bg-[#0f294a] text-white">
+            <th class="p-1.5 text-center border border-slate-300">รหัส</th>
+            <th class="p-1.5 text-left border border-slate-300">อำเภอ</th>
+            <th class="p-1.5 text-right border border-slate-300">เป้าหมาย (คน)</th>
+            <th class="p-1.5 text-right border border-slate-300">ยืนยันตัวตน (%)</th>
+            <th class="p-1.5 text-right border border-slate-300">เปิดแผน CMS</th>
+            <th class="p-1.5 text-right border border-slate-300">กลับสู่การเรียนรู้ (%)</th>
+            <th class="p-1.5 text-center border border-slate-300">ต้นแบบ (ตำบล)</th>
+          </tr>
+        </thead>
+        <tbody id="print-districts-tbody"></tbody>
+        <tfoot id="print-districts-tfoot"></tfoot>
+      </table>
+
+      <div class="mt-5 pt-3 border-t border-slate-300 flex items-center justify-between text-[10px] text-slate-600">
+        <div>
+          <strong>ฝ่ายเลขานุการคณะกรรมการฯ:</strong> กลุ่มพัฒนาการศึกษา สำนักงานศึกษาธิการจังหวัดพระนครศรีอยุธยา | โทร. 0 3538 7405 ต่อ 12 | SARABAN_AYA@MOE.GO.TH
+        </div>
+        <div class="italic text-amber-800 font-medium">
+          “อยุธยาเมืองมรดกโลก เป็นแหล่งเรียนรู้ น่าเที่ยว น่าอยู่ น่าลงทุน”
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 5 Core Missions (2.1 - 2.5) ==================== -->
+  <section class="py-14 px-4 bg-white border-y border-slate-200 no-print">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#0f294a]">5 พันธกิจหลักขับเคลื่อนอยุธยา Zero Dropout</
