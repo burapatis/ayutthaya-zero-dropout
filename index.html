@@ -116,6 +116,14 @@
       display: none;
     }
 
+    /* FAQ Accordion Icon Rotation */
+    .faq-chevron {
+      transition: transform 0.22s ease;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
     /* ========================================================================
        5. Printable A4 Executive Brief Standards (@media print)
        ======================================================================== */
@@ -146,6 +154,7 @@
       #cms,
       #innovations,
       #committee,
+      #faq,
       #documents,
       section.hero-bg {
         display: none !important;
@@ -236,14 +245,14 @@
           <div class="text-xs text-amber-700 font-medium">จังหวัดพระนครศรีอยุธยา</div>
         </div>
       </a>
-
-      <!-- Desktop Menu (6 Sections) -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700" aria-label="เมนูหลัก">
+      <!-- Desktop Menu (7 Sections) -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-700" aria-label="เมนูหลัก">
         <a href="#dashboard" class="hover:text-[#0f294a] transition">สถานการณ์จังหวัด</a>
         <a href="#strategy" class="hover:text-[#0f294a] transition">แผนยุทธศาสตร์/KPI</a>
         <a href="#cms" class="hover:text-[#0f294a] transition">ระบบช่วยรายกรณี</a>
         <a href="#innovations" class="hover:text-[#0f294a] transition">พื้นที่ต้นแบบ</a>
         <a href="#committee" class="hover:text-[#0f294a] transition">คณะกรรมการ</a>
+        <a href="#faq" class="hover:text-[#0f294a] transition">คำถามที่พบบ่อย</a>
         <a href="#documents" class="hover:text-[#0f294a] transition">คลังเอกสาร</a>
       </nav>
 
@@ -266,6 +275,7 @@
       <a href="#cms" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">ระบบช่วยเหลือรายกรณี (CMS)</a>
       <a href="#innovations" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">คลังนวัตกรรมและพื้นที่ต้นแบบ</a>
       <a href="#committee" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">โครงสร้างคณะกรรมการ (37 ตำแหน่ง)</a>
+      <a href="#faq" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">คำถามที่พบบ่อย (Q&amp;A)</a>
       <a href="#documents" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">คลังเอกสารและฐานข้อมูล</a>
     </div>
   </header>
@@ -560,6 +570,59 @@
     </div>
   </section>
 
+  <!-- ==================== 9.5 Frequently Asked Questions (Q&A Accordion) ==================== -->
+  <section id="faq" class="py-16 px-4 bg-slate-50 border-b border-slate-200 no-print">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-2">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+          Frequently Asked Questions (Q&amp;A)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#0f294a]">คำถามที่พบบ่อยเกี่ยวกับโครงการ (Q&amp;A)</h2>
+        <p class="text-slate-600 text-sm mt-2">รวมข้อสงสัยสำคัญสำหรับประชาชน ผู้ปกครอง ทีมปฏิบัติงาน 16 อำเภอ และมาตรฐานความปลอดภัยข้อมูล PDPA</p>
+      </div>
+
+      <!-- ปุ่มกรองหมวดหมู่ Q&A -->
+      <div class="flex flex-wrap justify-center gap-2 mb-7" role="tablist" aria-label="หมวดหมู่คำถามที่พบบ่อย">
+        <button type="button" data-faq-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700">
+          ทั้งหมด (10)
+        </button>
+        <button type="button" data-faq-filter="public" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700">
+          ประชาชน / ผู้ปกครอง (4)
+        </button>
+        <button type="button" data-faq-filter="staff" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700">
+          ครู / อปท. / 16 อำเภอ (3)
+        </button>
+        <button type="button" data-faq-filter="policy" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700">
+          นโยบายและ PDPA (3)
+        </button>
+      </div>
+
+      <!-- รายการคำถาม-คำตอบแบบ Accordion -->
+      <div id="faq-list" class="space-y-3"></div>
+
+      <!-- กล่อง CTA ด้านล่างของส่วน Q&A -->
+      <div class="mt-8 bg-gradient-to-r from-[#0f294a] to-[#163a66] text-white rounded-2xl p-6 sm:p-7 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg text-amber-300">ยังมีข้อสงสัยเพิ่มเติม หรือพบเด็กและเยาวชนที่ต้องการความช่วยเหลือ?</h3>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1">
+            แจ้งเบาะแสอย่างเป็นความลับได้ทันทีผ่านเว็บไซต์ หรือโทรประสานฝ่ายเลขานุการฯ <strong>0 3538 7405 ต่อ 12</strong>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" data-open-cms class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl shadow transition inline-flex items-center gap-2">
+            <i data-lucide="hand-helping" class="w-4 h-4"></i>
+            แจ้งพบเด็กนอกระบบ / ขอรับคำปรึกษา
+          </button>
+          <a href="tel:035387405" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition inline-flex items-center gap-1.5">
+            <i data-lucide="phone" class="w-4 h-4 text-amber-300"></i>
+            0 3538 7405 ต่อ 12
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== 10. Documents & Open Data ==================== -->
   <section id="documents" class="py-16 px-4 max-w-5xl mx-auto no-print">
     <div class="text-center mb-10">
@@ -677,20 +740,20 @@
       cmsWebhookUrl: "https://script.google.com/macros/s/AKfycbwn5GjSZD1LiOHI8lFj0V3qo6I23b4v7W_Dj6mZaXe_3xru0CFDy-oJYmHWYFSNrLBzGA/exec",
       // 2. วางลิงก์เผยแพร่เฉพาะแท็บสรุป 16 อำเภอ (.csv) จาก Google Sheets (ลงท้ายด้วย output=csv)
       googleSheetsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTTXxqCn4zb8BvPifkoQnJo3qmziMPf1dA8WGExzzPT3cVYKYkZpQDiQOlm3TwVqAxmIcZ96ZVVC7_L/pub?gid=1&single=true&output=csv",
-// กำหนดตำแหน่งคอลัมน์ให้ตรงกับแท็บ "กำกับติดตาม 16 อำเภอ" (นับเริ่มจาก A=0)
-  csvColumns: {
-    code: 0,      // คอลัมน์ A: รหัสอำเภอ (AYA-01)
-    name: 1,      // คอลัมน์ B: ชื่ออำเภอ
-    target: 2,    // คอลัมน์ C: เป้าหมายตั้งต้นในระบบ TZD (คน)
-    verified: 3,  // คอลัมน์ D: ยืนยันตัวตนแล้ว (คน)
-    cms: 7,       // คอลัมน์ H: เปิดแผน CMS แล้ว (คน)
-    returned: 11, // คอลัมน์ L: กลับสู่การเรียนรู้/ฝึกอาชีพ (คน)
-    retained: 13, // คอลัมน์ N: คงอยู่ต่อเนื่อง >= 6 เดือน (คน)
-    sandbox: 15   // คอลัมน์ P: พื้นที่ต้นแบบระดับตำบล (แห่ง)
-  }
+      // ตำแหน่งคอลัมน์ให้ตรงกับแท็บ "กำกับติดตาม 16 อำเภอ" (นับเริ่มจาก A=0)
+      csvColumns: {
+        code: 0,      // คอลัมน์ A: รหัสอำเภอ (AYA-01)
+        name: 1,      // คอลัมน์ B: ชื่ออำเภอ
+        target: 2,    // คอลัมน์ C: เป้าหมายตั้งต้นในระบบ TZD (คน)
+        verified: 3,  // คอลัมน์ D: ยืนยันตัวตนแล้ว (คน)
+        cms: 7,       // คอลัมน์ H: เปิดแผน CMS แล้ว (คน)
+        returned: 11, // คอลัมน์ L: กลับสู่การเรียนรู้/ฝึกอาชีพ (คน)
+        retained: 13, // คอลัมน์ N: คงอยู่ต่อเนื่อง >= 6 เดือน (คน)
+        sandbox: 15   // คอลัมน์ P: พื้นที่ต้นแบบระดับตำบล (แห่ง)
+      }
     };
 
-    // ข้อมูลรายอำเภอทั้ง 16 อำเภอ (แก้ตัวเลขตรงนี้ ยอดรวมจังหวัดและกราฟจะอัปเดตอัตโนมัติ)
+    // ข้อมูลตั้งต้นรายอำเภอทั้ง 16 อำเภอ (ใช้แสดงผลทันทีและเป็นข้อมูลสำรองเมื่อออฟไลน์)
     const DISTRICTS_DATA = [
       { code: "AYA-01", name: "พระนครศรีอยุธยา", target: 240, verified: 232, cms: 226, returned: 192, retained: 165, sandbox: 2 },
       { code: "AYA-02", name: "ท่าเรือ",           target: 115, verified: 111, cms: 108, returned: 90,  retained: 76,  sandbox: 1 },
@@ -718,7 +781,7 @@
       { label: "การศึกษาพิเศษและฟื้นฟูเฉพาะบุคคล", count: 134, color: "#6366f1" }
     ];
 
-    // พันธกิจ 5 ด้าน (คำสั่งจังหวัดพระนครศรีอยุธยา ที่ 7505/2569)
+    // พันธกิจ 5 ด้าน (คำสั่งจังหวัดฯ ที่ 7505/2569)
     const FIVE_MISSIONS = [
       { no: "2.1", icon: "compass", title: "แผนและการขับเคลื่อนจังหวัด", desc: "จัดทำแผนการแก้ไขปัญหาเด็กและเยาวชนนอกระบบ สนับสนุน ขับเคลื่อน และติดตามผลทุกภาคส่วน" },
       { no: "2.2", icon: "database", title: "ฐานข้อมูล TZD ที่เป็นปัจจุบัน", desc: "กำกับดูแลการสำรวจและบันทึกข้อมูลในระบบสารสนเทศ TZD ให้แม่นยำและนำมาใช้ช่วยเหลือได้ตรงจุด" },
@@ -727,7 +790,7 @@
       { no: "2.5", icon: "file-bar-chart-2", title: "รายงานผลโปร่งใสสู่ระดับชาติ", desc: "จัดทำรายงานสถานการณ์และผลการดำเนินงานเสนอคณะกรรมการระดับชาติและสาธารณะอย่างน้อยปีละ 1 ครั้ง" }
     ];
 
-    // กรอบยุทธศาสตร์ แผนปฏิบัติการ ตัวชี้วัด และงบประมาณ (ปีงบประมาณ พ.ศ. 2570)
+    // กรอบยุทธศาสตร์ แผนปฏิบัติการ KPIs และงบประมาณ (ปีงบฯ 2570)
     const STRATEGY_DATA = {
       vision: "เด็กและเยาวชนจังหวัดพระนครศรีอยุธยาทุกคน เข้าถึงการเรียนรู้ที่ยืดหยุ่น พัฒนาศักยภาพตามความถนัด มีรายได้ระหว่างเรียน และมีหลักประกันคุณภาพชีวิตอย่างเสมอภาค",
       pillars: [
@@ -839,6 +902,94 @@
       }
     ];
 
+    // คำถามที่พบบ่อย (Q&A) 3 หมวด 10 ข้อ
+    const FAQ_DATA = [
+      {
+        id: 1,
+        category: "public",
+        categoryLabel: "ประชาชน / ผู้ปกครอง",
+        badgeClass: "bg-emerald-50 text-emerald-800 border border-emerald-200",
+        q: "หากแจ้งพบเด็กนอกระบบผ่านเว็บไซต์ ข้อมูลผู้แจ้งและตัวตนเด็กจะเป็นความลับหรือไม่?",
+        a: "เป็นความลับอย่างเคร่งครัดครับ แบบฟอร์มบนหน้าเว็บจะ <strong>ไม่ขอชื่อ–สกุลจริง หรือเลขประจำตัวประชาชนของเด็ก</strong> เพื่อคุ้มครองสิทธิและป้องกันการตีตรา ส่วนเบอร์โทรศัพท์ของผู้แจ้งจะถูกบันทึกแยกไว้ในระบบหลังบ้านแบบจำกัดสิทธิ์ เพื่อให้ทีมสหวิชาชีพประจำอำเภอใช้ติดต่อประสานงานเท่านั้น"
+      },
+      {
+        id: 2,
+        category: "public",
+        categoryLabel: "ประชาชน / ผู้ปกครอง",
+        badgeClass: "bg-emerald-50 text-emerald-800 border border-emerald-200",
+        q: "เด็กและเยาวชนกลุ่มใดบ้างที่สามารถแจ้งขอรับความช่วยเหลือได้?",
+        a: "ครอบคลุมเด็กและเยาวชนอายุ <strong>3–24 ปี</strong> ในพื้นที่ทั้ง 16 อำเภอของจังหวัดพระนครศรีอยุธยา ที่ไม่ได้เรียนหนังสือ หลุดออกจากระบบกลางคัน มีความเสี่ยงจะออกจากโรงเรียน หรืออยู่ในช่วงเปลี่ยนผ่านหลังจบการศึกษาแต่ยังไม่มีที่เรียนหรืออาชีพ รวมถึงกรณีที่ไม่มีเอกสารทะเบียนราษฎรหรือครอบครัวเคลื่อนย้ายตามแหล่งงาน"
+      },
+      {
+        id: 3,
+        category: "public",
+        categoryLabel: "ประชาชน / ผู้ปกครอง",
+        badgeClass: "bg-emerald-50 text-emerald-800 border border-emerald-200",
+        q: "การกลับเข้าสู่การเรียนรู้หรือฝึกอาชีพมีค่าใช้จ่ายหรือไม่ และต้องกลับไปนั่งเรียนในโรงเรียนอย่างเดียวใช่ไหม?",
+        a: "ไม่มีค่าใช้จ่ายในการขอรับคำปรึกษาและวางแผนช่วยเหลือครับ และ <strong>ไม่จำเป็นต้องกลับไปเรียนในห้องเรียนแบบเดิมเสมอไป</strong> ทีมงานจะร่วมออกแบบแผนเฉพาะบุคคล (ICP) ตามความถนัดและข้อจำกัดของครอบครัว โดยมี 4 เส้นทางหลักให้เลือก ได้แก่ กลับเข้าโรงเรียนในระบบปกติ, เรียนแบบยืดหยุ่น (1 โรงเรียน 3 รูปแบบ / สกร.), ฝึกทักษะอาชีพสร้างรายได้ระหว่างเรียน (Learn to Earn) หรือการฟื้นฟูและศึกษาพิเศษ"
+      },
+      {
+        id: 4,
+        category: "public",
+        categoryLabel: "ประชาชน / ผู้ปกครอง",
+        badgeClass: "bg-emerald-50 text-emerald-800 border border-emerald-200",
+        q: "หลังกดส่งแบบฟอร์มแจ้งเบาะแสแล้ว จะมีเจ้าหน้าที่ติดต่อกลับเมื่อใด?",
+        a: "ระบบจะออกรหัสอ้างอิงเคส (เช่น <span class=\"font-mono font-semibold text-[#0f294a]\">AYA-01-70-001</span>) ให้ทราบทันที พร้อมส่งอีเมลแจ้งฝ่ายเลขานุการเพื่อมอบหมายทีม CMS ประจำอำเภอ โดยทั่วไปเจ้าหน้าที่จะประสานติดต่อกลับภายใน <strong>3 วันทำการ</strong> และหากเป็นกรณีวิกฤตเร่งด่วน (<strong>เคสสีแดง</strong>) จะเร่งเข้าช่วยเหลือภายใน <strong>24–72 ชั่วโมง</strong>"
+      },
+      {
+        id: 5,
+        category: "staff",
+        categoryLabel: "ครู / อปท. / 16 อำเภอ",
+        badgeClass: "bg-amber-50 text-amber-800 border border-amber-200",
+        q: "เกณฑ์การคัดกรองความเร่งด่วน 3 สี (แดง / เหลือง / เขียว) แตกต่างกันอย่างไร?",
+        a: `<ul class="space-y-2 mt-1">
+              <li><span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 mr-2"></span><strong>สีแดง (วิกฤตเร่งด่วน):</strong> เด็กตกอยู่ในภาวะเสี่ยงอันตราย ถูกกระทำความรุนแรง ขาดผู้ดูแล หรือเจ็บป่วยวิกฤต ต้องเข้าคุ้มครองและช่วยเหลือภายใน 24–72 ชั่วโมง</li>
+              <li><span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 mr-2"></span><strong>สีเหลือง (ต้องการความช่วยเหลือเฉพาะทาง):</strong> ครอบครัวประสบปัญหาเศรษฐกิจรุนแรง ขาดทุนทรัพย์ มีภาวะซึมเศร้า หรือมีข้อจำกัดด้านเอกสาร/สุขภาพ ต้องบูรณาการส่งต่อหน่วยงานที่เกี่ยวข้อง (พมจ., สสจ., เหล่ากาชาด ฯลฯ)</li>
+              <li><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600 mr-2"></span><strong>สีเขียว (พร้อมกลับสู่การเรียนรู้):</strong> เด็กและครอบครัวมีความพร้อม สามารถเชื่อมต่อเข้าสู่โรงเรียน สกร. อาชีวศึกษา หรือแหล่งฝึกอาชีพในพื้นที่ได้ทันที</li>
+            </ul>`
+      },
+      {
+        id: 6,
+        category: "staff",
+        categoryLabel: "ครู / อปท. / 16 อำเภอ",
+        badgeClass: "bg-amber-50 text-amber-800 border border-amber-200",
+        q: "ทั้ง 16 อำเภอต้องอัปเดตข้อมูลเข้าแดชบอร์ดจังหวัดรอบใด และทำอย่างไร?",
+        a: "ให้ผู้ประสานงานประจำอำเภอบันทึกและอัปเดตตัวเลขสรุปในฐานข้อมูลกลาง Google Sheets (แท็บ <strong>กำกับติดตาม 16 อำเภอ</strong>) เป็นประจำทุกเดือน <strong>ภายในวันที่ 25 ของเดือน</strong> เมื่อบันทึกแล้ว ตัวเลข KPI กราฟเปรียบเทียบ และเอกสารพิมพ์สรุปผู้บริหาร (A4) บนหน้าเว็บ <span class=\"font-semibold text-[#0f294a]\">azd.thamdee.com</span> จะอัปเดตตามให้อัตโนมัติโดยไม่ต้องส่งไฟล์ซ้ำซ้อน"
+      },
+      {
+        id: 7,
+        category: "staff",
+        categoryLabel: "ครู / อปท. / 16 อำเภอ",
+        badgeClass: "bg-amber-50 text-amber-800 border border-amber-200",
+        q: "หากพบเคสที่เกินขีดความสามารถของตำบลหรืออำเภอ ต้องส่งต่ออย่างไร?",
+        a: "ทีมด่านหน้า (อปท., โรงเรียน, รพ.สต., อพม.) สามารถใช้ตารางส่งต่อข้ามหน่วยงานใน <strong>คู่มือปฏิบัติงาน CMS</strong> (ดาวน์โหลดได้จากส่วนคลังเอกสารบนหน้าเว็บ) เพื่อประสานระดับจังหวัด เช่น ด้านสังคมสงเคราะห์ที่ พมจ., ด้านสุขภาพที่ สสจ., ด้านทุนและอาชีพที่ กสศ./อาชีวศึกษา/แรงงานจังหวัด หรือประสานตรงที่ฝ่ายเลขานุการคณะกรรมการฯ โทร. <strong>0 3538 7405 ต่อ 12</strong>"
+      },
+      {
+        id: 8,
+        category: "policy",
+        categoryLabel: "นโยบายและ PDPA",
+        badgeClass: "bg-blue-50 text-blue-900 border border-blue-200",
+        q: "เว็บไซต์ azd.thamdee.com ป้องกันการรั่วไหลของข้อมูลส่วนบุคคล (PDPA) อย่างไร?",
+        a: "ระบบออกแบบตามหลัก <strong>PDPA By Design</strong> โดยแยกข้อมูลเป็น 2 ส่วนชัดเจน คือ <strong>ส่วนหน้าเว็บสาธารณะ</strong> จะแสดงเฉพาะตัวเลขสถิติภาพรวมของ 16 อำเภอเท่านั้น ไม่มีข้อมูลรายบุคคล ส่วน <strong>ข้อมูลรับแจ้งเบาะแส</strong> จะถูกส่งตรงเข้าฐานข้อมูลหลังบ้านแบบส่วนตัว (Restricted) ที่เปิดดูได้เฉพาะเจ้าหน้าที่ผู้ได้รับมอบหมาย และใช้รหัสเคสแทนชื่อจริงในการติดตามผล"
+      },
+      {
+        id: 9,
+        category: "policy",
+        categoryLabel: "นโยบายและ PDPA",
+        badgeClass: "bg-blue-50 text-blue-900 border border-blue-200",
+        q: "ข้อมูลบนหน้าเว็บนี้เชื่อมโยงกับระบบ TZD ส่วนกลางของ กสศ. อย่างไร?",
+        a: "ฐานข้อมูลกลางของจังหวัดทำหน้าที่รวบรวมความก้าวหน้าจากการลงพื้นที่ยืนยันตัวตน (Active Case Finding) และการดูแลรายกรณี (CMS) ของทั้ง 16 อำเภอ เพื่อใช้กำกับติดตามในระดับจังหวัดและจัดทำรายงานเสนอคณะกรรมการระดับชาติประจำปี โดยยึดตัวเลขเป้าหมายตั้งต้นและสถานะการยืนยันตัวตนให้สอดคล้องกับระบบสารสนเทศ TZD ของส่วนกลาง"
+      },
+      {
+        id: 10,
+        category: "policy",
+        categoryLabel: "นโยบายและ PDPA",
+        badgeClass: "bg-blue-50 text-blue-900 border border-blue-200",
+        q: "หน่วยงานภาครัฐ เอกชน หรือสถานประกอบการในอยุธยา สามารถเข้าร่วมสนับสนุนโครงการได้อย่างไร?",
+        a: "สามารถร่วมเป็นภาคีเครือข่ายได้หลายรูปแบบ เช่น เปิดรับเยาวชนเข้าฝึกอาชีพหรือจ้างงานระหว่างเรียน (Learn to Earn), สนับสนุนทุนการศึกษาและอุปกรณ์การเรียน, หรือร่วมพัฒนาพื้นที่ต้นแบบการเรียนรู้ยืดหยุ่นในระดับตำบล โดยติดต่อประสานงานได้ที่ <strong>กลุ่มพัฒนาการศึกษา สำนักงานศึกษาธิการจังหวัดพระนครศรีอยุธยา</strong> โทร. <strong>0 3538 7405 ต่อ 12</strong> หรืออีเมล <span class=\"font-mono text-[#0f294a]\">SARABAN_AYA@MOE.GO.TH</span>"
+      }
+    ];
+
     // คลังเอกสารและระบบสารสนเทศ (เชื่อมลิงก์จริงครบทั้ง 5 รายการ)
     const DOCUMENTS_LINKS = [
       {
@@ -904,6 +1055,7 @@
       renderStrategySection();
       renderInnovations("all");
       renderCommitteeTabs();
+      initFaqSection();
       renderDocuments();
       populateDistrictSelect();
       initModalsAndNav();
@@ -1309,6 +1461,71 @@
 
       nav.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => showGroup(btn.getAttribute("data-committee-tab"))));
       showGroup(COMMITTEE_GROUPS[0].id);
+    }
+
+    /* ---------------- 7.5 คำถามที่พบบ่อย (Q&A Accordion) ---------------- */
+    function initFaqSection() {
+      const filterBtns = document.querySelectorAll("[data-faq-filter]");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderFAQ(btn.getAttribute("data-faq-filter"));
+        });
+      });
+      renderFAQ("all");
+    }
+
+    function renderFAQ(filter) {
+      const container = document.getElementById("faq-list");
+      if (!container) return;
+
+      const items = filter === "all" ? FAQ_DATA : FAQ_DATA.filter((item) => item.category === filter);
+
+      container.innerHTML = items
+        .map((item, idx) => {
+          const isOpen = idx === 0;
+          return `
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition-colors" data-open="${isOpen}">
+            <button type="button"
+                    class="faq-trigger w-full text-left p-5 flex items-start justify-between gap-4 hover:bg-slate-50/80 transition"
+                    aria-expanded="${isOpen}"
+                    aria-controls="faq-panel-${item.id}">
+              <div class="space-y-1.5">
+                <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${item.badgeClass}">
+                  ${item.categoryLabel}
+                </span>
+                <div class="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+                  ${item.id}. ${item.q}
+                </div>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-slate-100 text-[#0f294a] flex items-center justify-center shrink-0 mt-1">
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4"></i>
+              </span>
+            </button>
+            <div id="faq-panel-${item.id}" class="faq-panel ${isOpen ? "" : "hidden"} px-5 pb-5 pt-0 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+              <div class="pt-3.5">${item.a}</div>
+            </div>
+          </div>`;
+        })
+        .join("");
+
+      container.querySelectorAll(".faq-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const itemEl = btn.closest(".faq-item");
+          const panelEl = itemEl.querySelector(".faq-panel");
+          const currentlyOpen = itemEl.getAttribute("data-open") === "true";
+          const nextState = !currentlyOpen;
+
+          itemEl.setAttribute("data-open", String(nextState));
+          btn.setAttribute("aria-expanded", String(nextState));
+          panelEl.classList.toggle("hidden", !nextState);
+        });
+      });
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
     }
 
     /* ---------------- 8. คลังเอกสารและระบบสารสนเทศ ---------------- */
