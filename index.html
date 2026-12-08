@@ -666,31 +666,30 @@
     /**
      * ========================================================================
      * ส่วนที่ 1: ข้อมูลกลาง (CENTRAL DATA CONFIG)
-     * แก้ไขตัวเลขทั้ง 16 อำเภอ หรือวาง URL ของ Google Apps Script ที่จุดนี้จุดเดียว
+     * แก้ไขตัวเลขทั้ง 16 อำเภอ หรือวาง URL ของ Apps Script / Google Sheets CSV ที่จุดนี้
      * ========================================================================
      */
     const SITE_CONFIG = {
       lastUpdated: "ธันวาคม 2569 (ข้อมูลจำลองสำหรับเริ่มใช้งาน)",
-      isMockData: true, // เปลี่ยนเป็น false เมื่อกรอกข้อมูลจริงจากระบบ TZD
-      // นำ URL ของ Google Apps Script Web App (https://script.google.com/macros/s/.../exec) มาวางตรงนี้เพื่อเปิดส่งข้อมูลจริง
+      isMockData: true, // เปลี่ยนเป็น false อัตโนมัติเมื่อดึงข้อมูลสดจาก Google Sheets CSV สำเร็จ
+      // 1. วาง URL ของ Google Apps Script Web App (ลงท้ายด้วย /exec) สำหรับรับแจ้งเบาะแสเข้าชีตหลังบ้าน
       // หากปล่อยว่างไว้ ("") ระบบจะทำงานในโหมดสาธิตและสุ่มรหัสเคสให้อัตโนมัติ
-      cmsWebhookUrl: "https://script.google.com/macros/s/AKfycbwn5GjSZD1LiOHI8lFj0V3qo6I23b4v7W_Dj6mZaXe_3xru0CFDy-oJYmHWYFSNrLBzGA/exec"
+      cmsWebhookUrl: "https://script.google.com/macros/s/AKfycbwn5GjSZD1LiOHI8lFj0V3qo6I23b4v7W_Dj6mZaXe_3xru0CFDy-oJYmHWYFSNrLBzGA/exec",
+      // 2. วางลิงก์เผยแพร่เฉพาะแท็บสรุป 16 อำเภอ (.csv) จาก Google Sheets (ลงท้ายด้วย output=csv)
+      googleSheetsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTTXxqCn4zb8BvPifkoQnJo3qmziMPf1dA8WGExzzPT3cVYKYkZpQDiQOlm3TwVqAxmIcZ96ZVVC7_L/pub?gid=1&single=true&output=csv",
+      // ตำแหน่งคอลัมน์ในแท็บสรุป 16 อำเภอ (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7)
+      csvColumns: {
+        code: 0,     // คอลัมน์ A: รหัสอำเภอ (เช่น AYA-01)
+        name: 1,     // คอลัมน์ B: ชื่ออำเภอ
+        target: 2,   // คอลัมน์ C: เป้าหมายตั้งต้น (คน)
+        verified: 3, // คอลัมน์ D: ยืนยันตัวตนแล้ว (คน)
+        cms: 4,      // คอลัมน์ E: เปิดแผน CMS แล้ว (คน)
+        returned: 5, // คอลัมน์ F: กลับสู่การเรียนรู้/ฝึกอาชีพ (คน)
+        retained: 6, // คอลัมน์ G: คงอยู่ >= 6 เดือน (คน)
+        sandbox: 7   // คอลัมน์ H: พื้นที่ต้นแบบ (ตำบล)
+      }
     };
 
-   // วางลิงก์ที่เผยแพร่เป็น .csv จากขั้นตอนที่ 1
-  googleSheetsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTTXxqCn4zb8BvPifkoQnJo3qmziMPf1dA8WGExzzPT3cVYKYkZpQDiQOlm3TwVqAxmIcZ96ZVVC7_L/pub?gid=1&single=true&output=csv",
-  // กำหนดตำแหน่งคอลัมน์ในแท็บสรุป 16 อำเภอ (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7) 
-  csvColumns: {
-    code: 0,     // คอลัมน์ A: รหัสอำเภอ (เช่น AYA-01)
-    name: 1,     // คอลัมน์ B: ชื่ออำเภอ
-    target: 2,   // คอลัมน์ C: เป้าหมายตั้งต้น (คน)
-    verified: 3, // คอลัมน์ D: ยืนยันตัวตนแล้ว (คน)
-    cms: 4,      // คอลัมน์ E: เปิดแผน CMS แล้ว (คน)
-    returned: 5, // คอลัมน์ F: กลับสู่การเรียนรู้/ฝึกอาชีพ (คน)
-    retained: 6, // คอลัมน์ G: คงอยู่ >= 6 เดือน (คน)
-    sandbox: 7   // คอลัมน์ H: พื้นที่ต้นแบบ (ตำบล)
-  }
-};  
     // ข้อมูลรายอำเภอทั้ง 16 อำเภอ (แก้ตัวเลขตรงนี้ ยอดรวมจังหวัดและกราฟจะอัปเดตอัตโนมัติ)
     const DISTRICTS_DATA = [
       { code: "AYA-01", name: "พระนครศรีอยุธยา", target: 240, verified: 232, cms: 226, returned: 192, retained: 165, sandbox: 2 },
@@ -1562,124 +1561,123 @@
       `;
     }
 
-/* ---------------- 11. ดึงข้อมูล 16 อำเภอสดจาก Google Sheets CSV ---------------- */
-async function loadDistrictsFromGoogleSheets() {
-  const csvUrl = SITE_CONFIG.googleSheetsCsvUrl;
-  const badge = document.getElementById("data-status-badge");
+    /* ---------------- 11. ดึงข้อมูล 16 อำเภอสดจาก Google Sheets CSV ---------------- */
+    async function loadDistrictsFromGoogleSheets() {
+      const csvUrl = SITE_CONFIG.googleSheetsCsvUrl;
+      const badge = document.getElementById("data-status-badge");
 
-  // หากยังไม่ได้ใส่ลิงก์ CSV ให้ใช้ข้อมูลใน DISTRICTS_DATA ตามปกติ
-  if (!csvUrl || !csvUrl.startsWith("https://")) return;
-
-  if (badge) {
-    badge.textContent = "กำลังซิงก์ข้อมูลล่าสุดจาก Google Sheets...";
-  }
-
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 6000); // ตัดการเชื่อมต่อหากเกิน 6 วินาที
-
-  try {
-    // เติมพารามิเตอร์ป้องกันเบราว์เซอร์จำค่าแคชเก่า
-    const cacheBustUrl = csvUrl + (csvUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
-    const res = await fetch(cacheBustUrl, { signal: controller.signal });
-    clearTimeout(timeoutId);
-
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-    const rawText = await res.text();
-    const updatedCount = parseAndApplyDistrictCsv(rawText);
-
-    if (updatedCount > 0) {
-      SITE_CONFIG.isMockData = false;
-      const nowStr = new Date().toLocaleString("th-TH", {
-        day: "numeric",
-        month: "short",
-        year: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
-      SITE_CONFIG.lastUpdated = `${nowStr} น.`;
-
-      // วาด KPI, กราฟ และตารางพิมพ์ A4 ใหม่ด้วยข้อมูลสด
-      renderDashboardKPIs();
-      renderCharts();
-      if (typeof preparePrintExecutiveBrief === "function") {
-        preparePrintExecutiveBrief();
-      }
+      // หากยังไม่ได้ใส่ลิงก์ CSV ให้ใช้ข้อมูลใน DISTRICTS_DATA ตามปกติ
+      if (!csvUrl || !csvUrl.startsWith("https://")) return;
 
       if (badge) {
-        badge.textContent = `ข้อมูลสดจาก Google Sheets (${updatedCount}/16 อำเภอ) • อัปเดต ${SITE_CONFIG.lastUpdated}`;
-        badge.className = "inline-block text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 mb-2";
+        badge.textContent = "กำลังซิงก์ข้อมูลล่าสุดจาก Google Sheets...";
       }
-    } else {
-      throw new Error("ไม่พบแถวข้อมูลรหัส AYA-01 ถึง AYA-16 ในไฟล์ CSV");
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000); // ตัดการเชื่อมต่อหากเกิน 6 วินาที
+
+      try {
+        // เติมพารามิเตอร์ป้องกันเบราว์เซอร์จำค่าแคชเก่า
+        const cacheBustUrl = csvUrl + (csvUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+        const res = await fetch(cacheBustUrl, { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const rawText = await res.text();
+        const updatedCount = parseAndApplyDistrictCsv(rawText);
+
+        if (updatedCount > 0) {
+          SITE_CONFIG.isMockData = false;
+          const nowStr = new Date().toLocaleString("th-TH", {
+            day: "numeric",
+            month: "short",
+            year: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+          SITE_CONFIG.lastUpdated = `${nowStr} น.`;
+
+          // วาด KPI, กราฟ และตารางพิมพ์ A4 ใหม่ด้วยข้อมูลสด
+          renderDashboardKPIs();
+          renderCharts();
+          if (typeof preparePrintExecutiveBrief === "function") {
+            preparePrintExecutiveBrief();
+          }
+
+          if (badge) {
+            badge.textContent = `ข้อมูลสดจาก Google Sheets (${updatedCount}/16 อำเภอ) • อัปเดต ${SITE_CONFIG.lastUpdated}`;
+            badge.className = "inline-block text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 mb-2";
+          }
+        } else {
+          throw new Error("ไม่พบแถวข้อมูลรหัส AYA-01 ถึง AYA-16 ในไฟล์ CSV");
+        }
+      } catch (err) {
+        clearTimeout(timeoutId);
+        console.warn("CSV Sync Fallback:", err);
+        if (badge) {
+          badge.textContent = `ข้อมูลสำรองในระบบ (ออฟไลน์) • อัปเดต ${SITE_CONFIG.lastUpdated}`;
+        }
+      }
     }
-  } catch (err) {
-    clearTimeout(timeoutId);
-    console.warn("CSV Sync Fallback:", err);
-    if (badge) {
-      badge.textContent = `ข้อมูลสำรองในระบบ (ออฟไลน์) • อัปเดต ${SITE_CONFIG.lastUpdated}`;
+
+    // แปลงข้อความ CSV (รองรับภาษาไทย UTF-8 BOM และตัวเลขที่มีเครื่องหมายลูกน้ำ เช่น "1,240")
+    function parseAndApplyDistrictCsv(csvText) {
+      const cleanText = csvText.replace(/^\uFEFF/, "").trim();
+      const lines = cleanText.split(/\r?\n/);
+      const cols = SITE_CONFIG.csvColumns;
+      let matched = 0;
+
+      lines.forEach((line) => {
+        if (!line.trim()) return;
+        const cells = splitCsvLine(line);
+        const rowCode = (cells[cols.code] || "").trim().toUpperCase();
+        const rowName = (cells[cols.name] || "").replace(/^อำเภอ/, "").trim();
+
+        // จับคู่เฉพาะ 16 อำเภอที่มีอยู่จริง (ข้ามแถวหัวตารางและแถวรวมทั้งจังหวัดโดยอัตโนมัติ)
+        const district = DISTRICTS_DATA.find(
+          (d) => d.code === rowCode || (rowName && d.name === rowName)
+        );
+
+        if (district) {
+          district.target   = toCleanNumber(cells[cols.target]);
+          district.verified = toCleanNumber(cells[cols.verified]);
+          district.cms      = toCleanNumber(cells[cols.cms]);
+          district.returned = toCleanNumber(cells[cols.returned]);
+          district.retained = toCleanNumber(cells[cols.retained]);
+          district.sandbox  = toCleanNumber(cells[cols.sandbox]);
+          matched++;
+        }
+      });
+
+      return matched;
     }
-  }
-}
 
-// แปลงข้อความ CSV (รองรับภาษาไทย UTF-8 BOM และตัวเลขที่มีเครื่องหมายลูกน้ำ เช่น "1,240")
-function parseAndApplyDistrictCsv(csvText) {
-  const cleanText = csvText.replace(/^\uFEFF/, "").trim();
-  const lines = cleanText.split(/\r?\n/);
-  const cols = SITE_CONFIG.csvColumns;
-  let matched = 0;
+    function splitCsvLine(line) {
+      const result = [];
+      let current = "";
+      let inQuotes = false;
 
-  lines.forEach((line) => {
-    if (!line.trim()) return;
-    const cells = splitCsvLine(line);
-    const rowCode = (cells[cols.code] || "").trim().toUpperCase();
-    const rowName = (cells[cols.name] || "").replace(/^อำเภอ/, "").trim();
-
-    // จับคู่เฉพาะ 16 อำเภอที่มีอยู่จริง (ข้ามแถวหัวตารางและแถวรวมทั้งจังหวัดโดยอัตโนมัติ)
-    const district = DISTRICTS_DATA.find(
-      (d) => d.code === rowCode || (rowName && d.name === rowName)
-    );
-
-    if (district) {
-      district.target   = toCleanNumber(cells[cols.target]);
-      district.verified = toCleanNumber(cells[cols.verified]);
-      district.cms      = toCleanNumber(cells[cols.cms]);
-      district.returned = toCleanNumber(cells[cols.returned]);
-      district.retained = toCleanNumber(cells[cols.retained]);
-      district.sandbox  = toCleanNumber(cells[cols.sandbox]);
-      matched++;
-    }
-  });
-
-  return matched;
-}
-
-function splitCsvLine(line) {
-  const result = [];
-  let current = "";
-  let inQuotes = false;
-
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i];
-    if (ch === '"') {
-      inQuotes = !inQuotes;
-    } else if (ch === "," && !inQuotes) {
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          result.push(current.trim());
+          current = "";
+        } else {
+          current += ch;
+        }
+      }
       result.push(current.trim());
-      current = "";
-    } else {
-      current += ch;
+      return result;
     }
-  }
-  result.push(current.trim());
-  return result;
-}
 
-function toCleanNumber(val) {
-  if (val === undefined || val === null) return 0;
-  const num = Number(String(val).replace(/,/g, "").replace(/%/g, "").trim());
-  return Number.isFinite(num) ? num : 0;
-}
-    
+    function toCleanNumber(val) {
+      if (val === undefined || val === null) return 0;
+      const num = Number(String(val).replace(/,/g, "").replace(/%/g, "").trim());
+      return Number.isFinite(num) ? num : 0;
+    }
   </script>
 </body>
 </html>
