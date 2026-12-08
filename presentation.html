@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>นำเสนอระบบ Ayutthaya Zero Dropout Portal (azd.thamdee.com)</title>
+
+  <!-- Google Fonts: IBM Plex Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS & Lucide Icons CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --navy-dark: #091a32;
+      --navy: #0f294a;
+      --navy-light: #163a66;
+      --gold: #d97706;
+      --terracotta: #b45309;
+      --emerald: #059669;
+    }
+
+    html, body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background-color: #06101f;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ฉากหลังสไลด์ 1 พร้อมลวดลายจุดโปร่งแสง */
+    .slide-cover-bg {
+      background: linear-gradient(135deg, #091a32 0%, #0f294a 55%, #163a66 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-cover-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(217, 119, 6, 0.2) 1.25px, transparent 1.25px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .slide-cover-bg::after {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 420px;
+      height: 420px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(217, 119, 6, 0.18) 0%, rgba(217, 119, 6, 0) 70%);
+      pointer-events: none;
+    }
+
+    /* แอนิเมชันสลับสไลด์นุ่มนวล */
+    .slide-panel {
+      display: none;
+      animation: slideFadeIn 0.3s ease-out;
+    }
+
+    .slide-panel.active {
+      display: flex;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* กำหนดกรอบ 16:9 บนหน้าจอเดสก์ท็อปและโปรเจกเตอร์ */
+    @media (min-width: 1024px) {
+      .deck-stage {
+        width: min(96vw, calc((100vh - 5.5rem) * 16 / 9));
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    /* โหมดพิมพ์เป็น PDF แนวนอน (1 หน้าต่อ 1 สไลด์) */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      * {
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        width: 100% !important;
+        height: auto !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #presentation-wrapper {
+        padding: 0 !important;
+        min-height: auto !important;
+        display: block !important;
+      }
+
+      .deck-stage {
+        width: 100% !important;
+        max-width: none !important;
+        aspect-ratio: auto !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      .slide-panel {
+        display: flex !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+      }
+
+      .slide-panel:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- ==================== Presentation Main Stage ==================== -->
+  <main id="presentation-wrapper" class="min-h-screen w-full flex flex-col items-center justify-center p-2 sm:p-4 pb-20 lg:pb-16">
+    <div id="deck-stage" class="deck-stage w-full bg-white rounded-2xl shadow-2xl overflow-hidden relative border border-white/10">
+
+      <!-- ================================================================
+           สไลด์ที่ 1: ปกนำเสนอและกรอบการขับเคลื่อน
+           ================================================================ -->
+      <section data-slide="1" class="slide-panel active slide-cover-bg w-full h-full flex-col justify-between text-white p-6 sm:p-10 lg:p-12">
+        <!-- ส่วนบน: ป้ายวาระและตราหัวข้อ -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold">
+            <i data-lucide="landmark" class="w-4 h-4 text-amber-400"></i>
+            วาระนำเสนอต่อคณะกรรมการขับเคลื่อน Thailand Zero Dropout จังหวัดพระนครศรีอยุธยา
+          </span>
+          <span class="text-xs font-medium text-slate-300 bg-white/10 px-3 py-1 rounded-full border border-white/15">
+            ปีงบประมาณ พ.ศ. 2570
+          </span>
+        </div>
+
+        <!-- ส่วนกลาง: หัวข้อหลักและโดเมน -->
+        <div class="relative z-10 my-6 lg:my-auto space-y-4">
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-500 text-[#091a32] flex items-center justify-center shadow-lg shrink-0">
+              <i data-lucide="graduation-cap" class="w-7 h-7 sm:w-8 sm:h-8"></i>
+            </div>
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
+              Ayutthaya Zero Dropout Portal
+            </h1>
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-amber-500 text-[#091a32] font-bold text-base sm:text-xl shadow-md">
+              <i data-lucide="globe" class="w-5 h-5"></i>
+              azd.thamdee.com
+            </span>
+          </div>
+
+          <p class="text-base sm:text-xl lg:text-2xl text-slate-200 font-light max-w-4xl leading-relaxed">
+            ศูนย์กลางข้อมูล การติดตามผล และรับแจ้งเบาะแสเด็กและเยาวชนนอกระบบการศึกษา จังหวัดพระนครศรีอยุธยา
+          </p>
+
+          <!-- เส้นคั่นสีทองอยุธยา -->
+          <div class="w-28 h-1.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-600"></div>
+        </div>
+
+        <!-- การ์ดข้อมูลสรุป 3 กล่อง -->
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-amber-300 font-bold text-sm mb-2">
+              <i data-lucide="scale" class="w-4 h-4"></i>
+              1. ฐานอำนาจการขับเคลื่อน
+            </div>
+            <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+              มติ ครม. 28 พ.ค. 2567 และ <strong>คำสั่งจังหวัดพระนครศรีอยุธยา ที่ 7505/2569</strong> (ลงวันที่ 30 พ.ย. 2569)
+            </p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-emerald-300 font-bold text-sm mb-2">
+              <i data-lucide="network" class="w-4 h-4"></i>
+              2. ขอบเขตการเชื่อมโยง
+            </div>
+            <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+              คณะกรรมการพหุภาคี <strong>37 ตำแหน่ง</strong> ครอบคลุมเครือข่าย <strong>16 อำเภอ</strong> (รหัส AYA-01 ถึง AYA-16)
+            </p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-amber-300 font-bold text-sm mb-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              3. ความคุ้มค่าและการเข้าถึง
+            </div>
+            <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+              รวมแผนปีงบฯ 2570 แดชบอร์ด และระบบช่วยเหลือนอกระบบในจุดเดียว ใช้ได้ทั้งคอมพิวเตอร์และมือถือ <strong>ไม่มีค่าเช่าเซิร์ฟเวอร์รายปี</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- แถบท้ายสไลด์ -->
+        <div class="relative z-10 pt-3 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+          <span class="text-amber-300 font-semibold italic">
+            “อยุธยาเมืองมรดกโลก เป็นแหล่งเรียนรู้ น่าเที่ยว น่าอยู่ น่าลงทุน”
+          </span>
+          <span class="text-slate-300">
+            ฝ่ายเลขานุการฯ สำนักงานศึกษาธิการจังหวัดพระนครศรีอยุธยา
+          </span>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           สไลด์ที่ 2: 4 ความสามารถหลักของระบบ (สลับเปิดหน้าเว็บจริง)
+           ================================================================ -->
+      <section data-slide="2" class="slide-panel w-full h-full flex-col justify-between bg-slate-50 p-6 sm:p-10 lg:p-11">
+        <!-- หัวข้อสไลด์ + ปุ่มเปิดเว็บจริง -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Core Capabilities • Live Demonstration</span>
+            <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-[#0f294a] mt-0.5">
+              4 กลไกหลักของ <span class="text-amber-700">azd.thamdee.com</span> เชื่อมโยงข้อมูลสู่การช่วยเหลือจริง
+            </h2>
+          </div>
+
+          <a href="https://azd.thamdee.com" target="_blank" rel="noopener noreferrer"
+             class="no-print inline-flex items-center gap-2 bg-[#0f294a] hover:bg-[#163a66] text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md transition shrink-0 self-start md:self-auto">
+            <i data-lucide="external-link" class="w-4 h-4 text-amber-400"></i>
+            เปิดหน้าเว็บจริงเพื่อสาธิต (azd.thamdee.com)
+          </a>
+        </div>
+
+        <!-- Grid 2x2: 4 การ์ดความสามารถหลัก -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 my-5 flex-1 items-stretch">
+          <!-- การ์ด 1 -->
+          <div class="bg-white rounded-2xl p-5 lg:p-6 border border-slate-200 border-l-4 border-l-[#0f294a] shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-[#0f294a] flex items-center justify-center">
+                  <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-[#0f294a]">กลไกที่ 1</span>
+              </div>
+              <h3 class="text-lg lg:text-xl font-bold text-[#0f294a] mb-2">
+                แดชบอร์ด 16 อำเภอ อัปเดตอัตโนมัติ
+              </h3>
+              <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                เชื่อมข้อมูลสดจากฐานข้อมูลกลาง <strong>Google Sheets</strong> แสดงตัวเลข KPI 4 มิติ กราฟเปรียบเทียบทั้ง 16 อำเภอ และสัดส่วน 4 เส้นทางการเรียนรู้ทันทีเมื่ออัปเดตตาราง
+              </p>
+            </div>
+          </div>
+
+          <!-- การ์ด 2 -->
+          <div class="bg-white rounded-2xl p-5 lg:p-6 border border-slate-200 border-l-4 border-l-amber-600 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+                  <i data-lucide="printer" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800">กลไกที่ 2</span>
+              </div>
+              <h3 class="text-lg lg:text-xl font-bold text-[#0f294a] mb-2">
+                พิมพ์สรุปผู้บริหาร (A4 Executive Brief) ใน 1 คลิก
+              </h3>
+              <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                จัดหน้าเอกสารทางการขนาด <strong>A4</strong> พร้อมหัวกระดาษ กราฟ และตารางสรุปครบ 16 อำเภออัตโนมัติ พร้อมแนบวาระการประชุมหรือจัดส่งรายงานระดับชาติได้ทันที
+              </p>
+            </div>
+          </div>
+
+          <!-- การ์ด 3 -->
+          <div class="bg-white rounded-2xl p-5 lg:p-6 border border-slate-200 border-l-4 border-l-emerald-600 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                  <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800">กลไกที่ 3</span>
+              </div>
+              <h3 class="text-lg lg:text-xl font-bold text-[#0f294a] mb-2">
+                ระบบแจ้งพบเด็กนอกระบบ (CMS) ปลอดภัยตามหลัก PDPA
+              </h3>
+              <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                ไม่เก็บชื่อ-สกุลจริงบนหน้าเว็บ ออกรหัสติดตามเคสอัตโนมัติ (เช่น <span class="font-mono font-semibold text-[#0f294a]">AYA-01-70-001</span>) แยกบันทึกลงฐานข้อมูลหลังบ้านส่วนตัว พร้อมส่งอีเมลแจ้งเตือนเจ้าหน้าที่ทันที (ติดป้ายด่วนพิเศษสำหรับเคสสีแดง 24–72 ชม.)
+              </p>
+            </div>
+          </div>
+
+          <!-- การ์ด 4 -->
+          <div class="bg-white rounded-2xl p-5 lg:p-6 border border-slate-200 border-l-4 border-l-indigo-600 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                  <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800">กลไกที่ 4</span>
+              </div>
+              <h3 class="text-lg lg:text-xl font-bold text-[#0f294a] mb-2">
+                คลังยุทธศาสตร์ คู่มือ CMS และพื้นที่ต้นแบบ
+              </h3>
+              <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                รวบรวมแผนปีงบฯ 2570 ตัวชี้วัดจังหวัด/อำเภอ คู่มือปฏิบัติงาน CMS และโครงสร้างกรรมการ 37 ตำแหน่ง พร้อมปุ่มขยายตัวอักษร (<strong>ก- / ก / ก+</strong>) รองรับการใช้งานทุกช่วงวัย
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- แถบล่างสไลด์ -->
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+          <span>Ayutthaya Zero Dropout Portal • <strong class="text-[#0f294a]">https://azd.thamdee.com</strong></span>
+          <span>สไลด์ 2 / 4</span>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           สไลด์ที่ 3: มาตรฐานความปลอดภัยข้อมูล (PDPA) และความยั่งยืนของระบบ
+           ================================================================ -->
+      <section data-slide="3" class="slide-panel w-full h-full flex-col justify-between bg-slate-50 p-6 sm:p-10 lg:p-11">
+        <!-- หัวข้อสไลด์ -->
+        <div class="pb-4 border-b border-slate-200">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Security & Sustainability</span>
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-[#0f294a] mt-0.5">
+            มาตรฐานความปลอดภัยข้อมูล (PDPA By Design) และความคุ้มค่าของระบบ
+          </h2>
+        </div>
+
+        <!-- 2 คอลัมน์ซ้าย–ขวา -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-5 flex-1">
+          <!-- ฝั่งซ้าย: PDPA By Design -->
+          <div class="bg-white rounded-2xl p-6 border-2 border-emerald-500/80 shadow-sm flex flex-col">
+            <div class="flex items-center gap-3 mb-4 pb-3 border-b border-emerald-100">
+              <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="lock" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-lg lg:text-xl font-bold text-emerald-900">การคุ้มครองข้อมูลส่วนบุคคล</h3>
+                <p class="text-xs font-semibold text-emerald-700">PDPA By Design</p>
+              </div>
+            </div>
+            <ul class="space-y-3.5 text-sm lg:text-base text-slate-700 flex-1">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span><strong>หน้าเว็บสาธารณะ (azd.thamdee.com):</strong> แสดงเฉพาะสถิติภาพรวม 16 อำเภอ ปลอดข้อมูลระบุตัวตนเด็ก 100%</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span><strong>ฐานข้อมูลรับแจ้งเบาะแส (หลังบ้าน):</strong> แยกไฟล์ Google Sheets เป็นส่วนตัว จำกัดสิทธิ์เฉพาะเจ้าหน้าที่ผู้รับผิดชอบ</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span><strong>การอ้างอิงรายกรณี:</strong> ใช้รหัสเคสปกปิดตัวตน (<span class="font-mono font-semibold text-[#0f294a]">AYA-XX-70-XXX</span>) ตามมาตรฐานคู่มือ CMS</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ฝั่งขวา: ความคุ้มค่าและการดูแลต่อ -->
+          <div class="bg-white rounded-2xl p-6 border-2 border-[#0f294a]/85 shadow-sm flex flex-col">
+            <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+              <div class="w-11 h-11 rounded-xl bg-[#0f294a] text-amber-400 flex items-center justify-center shrink-0">
+                <i data-lucide="coins" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-lg lg:text-xl font-bold text-[#0f294a]">ความคุ้มค่าและการดูแลต่อระยะยาว</h3>
+                <p class="text-xs font-semibold text-amber-700">Zero Server Cost & Easy Maintenance</p>
+              </div>
+            </div>
+            <ul class="space-y-3.5 text-sm lg:text-base text-slate-700 flex-1">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#0f294a] shrink-0 mt-0.5"></i>
+                <span><strong>งบประมาณเซิร์ฟเวอร์ 0 บาท:</strong> ทำงานบนโครงสร้างพื้นฐานมาตรฐาน (GitHub Pages + Google Workspace)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#0f294a] shrink-0 mt-0.5"></i>
+                <span><strong>อัปเดตง่ายไม่ต้องแก้โค้ด:</strong> เจ้าหน้าที่กรอกตัวเลขรายเดือนใน Google Sheets หน้าเว็บและรายงาน A4 อัปเดตตามทันที</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#0f294a] shrink-0 mt-0.5"></i>
+                <span><strong>รองรับการขยายผล:</strong> เพิ่มอีเมลรับแจ้งเตือนได้หลายคน และต่อยอดเชื่อมแจ้งเตือนกลุ่ม LINE ในระยะถัดไปได้</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- แผนภาพ Flow 3 ขั้นตอนด้านล่างสุด -->
+        <div class="bg-[#0f294a] text-white rounded-2xl p-4 sm:p-5 mb-3 shadow-md">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-3 text-center">
+            เส้นทางข้อมูลและกลไกส่งต่อความช่วยเหลือรายกรณี (End-to-End PDPA Workflow)
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-11 gap-2 items-center text-center">
+            <div class="md:col-span-3 bg-white/10 border border-white/15 rounded-xl p-3">
+              <div class="text-xs font-bold text-amber-300 mb-0.5">ขั้นตอนที่ 1</div>
+              <div class="text-xs sm:text-sm font-semibold">ประชาชน/เครือข่ายแจ้งผ่านเว็บ azd.thamdee.com</div>
+            </div>
+            <div class="md:col-span-1 flex justify-center text-amber-400">
+              <i data-lucide="arrow-right" class="w-5 h-5 hidden md:block"></i>
+              <i data-lucide="arrow-down" class="w-5 h-5 md:hidden"></i>
+            </div>
+            <div class="md:col-span-3 bg-emerald-500/20 border border-emerald-400/40 rounded-xl p-3">
+              <div class="text-xs font-bold text-emerald-300 mb-0.5">ขั้นตอนที่ 2</div>
+              <div class="text-xs sm:text-sm font-semibold">ระบบหลังบ้านส่วนตัว (PDPA) + อีเมลแจ้งเตือนทันที</div>
+            </div>
+            <div class="md:col-span-1 flex justify-center text-amber-400">
+              <i data-lucide="arrow-right" class="w-5 h-5 hidden md:block"></i>
+              <i data-lucide="arrow-down" class="w-5 h-5 md:hidden"></i>
+            </div>
+            <div class="md:col-span-3 bg-white/10 border border-white/15 rounded-xl p-3">
+              <div class="text-xs font-bold text-amber-300 mb-0.5">ขั้นตอนที่ 3</div>
+              <div class="text-xs sm:text-sm font-semibold">ทีมสหวิชาชีพ CMS 16 อำเภอลงพื้นที่ช่วยเหลือ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- แถบล่างสไลด์ -->
+        <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+          <span>Ayutthaya Zero Dropout Portal • <strong class="text-[#0f294a]">https://azd.thamdee.com</strong></span>
+          <span>สไลด์ 3 / 4</span>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           สไลด์ที่ 4: ข้อเสนอเพื่อพิจารณา และทดลองใช้งานจริง (ฝัง QR Code SVG จริง)
+           ================================================================ -->
+      <section data-slide="4" class="slide-panel w-full h-full flex-col justify-between bg-slate-50 p-6 sm:p-10 lg:p-11">
+        <!-- หัวข้อสไลด์ -->
+        <div class="pb-4 border-b border-slate-200">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Resolution & Live Access</span>
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-[#0f294a] mt-0.5">
+            ข้อเสนอเพื่อพิจารณา และเชิญทดลองใช้งานจริง
+          </h2>
+        </div>
+
+        <!-- 2 คอลัมน์: ซ้าย 7 ส่วน / ขวา 5 ส่วน -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-5 flex-1 items-center">
+          <!-- คอลัมน์ซ้าย: 3 ประเด็นขอความเห็นชอบ -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="text-sm font-bold text-[#0f294a] flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-5 h-5 text-amber-600"></i>
+              ประเด็นขอความเห็นชอบจากที่ประชุมคณะกรรมการจังหวัดฯ
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-[#0f294a] text-amber-400 font-bold text-lg flex items-center justify-center shrink-0">1</div>
+              <div>
+                <h3 class="font-bold text-[#0f294a] text-base sm:text-lg mb-1">
+                  เห็นชอบให้ใช้เว็บไซต์ <span class="text-amber-700">azd.thamdee.com</span>
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  เป็นศูนย์กลางเผยแพร่ข้อมูล ติดตามผล และรับแจ้งเบาะแสเด็กและเยาวชนนอกระบบของจังหวัดพระนครศรีอยุธยา
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-600 text-white font-bold text-lg flex items-center justify-center shrink-0">2</div>
+              <div>
+                <h3 class="font-bold text-[#0f294a] text-base sm:text-lg mb-1">
+                  มอบหมายฝ่ายเลขานุการและทั้ง 16 อำเภอ
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  นำเข้าและอัปเดตตัวเลขจริงจากระบบ TZD ในฐานข้อมูลกลางเป็นประจำทุกเดือน <strong>(ภายในวันที่ 25 ของเดือน)</strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-bold text-lg flex items-center justify-center shrink-0">3</div>
+              <div>
+                <h3 class="font-bold text-[#0f294a] text-base sm:text-lg mb-1">
+                  กำหนดอีเมลทางการของฝ่ายเลขานุการ / ผู้รับผิดชอบระบบ CMS
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  เพื่อรับการแจ้งเตือนเคสจากระบบหลังบ้านและประสานส่งต่อให้ทีมสหวิชาชีพระดับอำเภอต่อไป
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- คอลัมน์ขวา: การ์ดสแกน QR Code จริง -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="w-full max-w-sm bg-white rounded-3xl p-6 border-2 border-amber-500 shadow-lg text-center">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-3">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                สแกนเพื่อเปิดใช้งานจริงทันที
+              </div>
+
+              <!-- ฝัง SVG QR Code จริงสำหรับ https://azd.thamdee.com -->
+              <div class="w-52 h-52 sm:w-60 sm:h-60 mx-auto p-2 bg-white rounded-2xl border border-slate-200 shadow-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges" class="w-full h-full"><rect width="35" height="35" fill="#ffffff"/><path fill="#0f294a" d="M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM17,3h1v1h-1zM18,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM27,3h1v1h-1zM28,3h1v1h-1zM29,3h1v1h-1zM30,3h1v1h-1zM31,3h1v1h-1zM3,4h1v1h-1zM9,4h1v1h-1zM11,4h1v1h-1zM12,4h1v1h-1zM14,4h1v1h-1zM15,4h1v1h-1zM17,4h1v1h-1zM19,4h1v1h-1zM22,4h1v1h-1zM25,4h1v1h-1zM31,4h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM9,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM17,5h1v1h-1zM19,5h1v1h-1zM20,5h1v1h-1zM23,5h1v1h-1zM25,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM29,5h1v1h-1zM31,5h1v1h-1zM3,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM12,6h1v1h-1zM13,6h1v1h-1zM16,6h1v1h-1zM22,6h1v1h-1zM25,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM31,6h1v1h-1zM3,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM12,7h1v1h-1zM16,7h1v1h-1zM19,7h1v1h-1zM20,7h1v1h-1zM21,7h1v1h-1zM25,7h1v1h-1zM27,7h1v1h-1zM28,7h1v1h-1zM29,7h1v1h-1zM31,7h1v1h-1zM3,8h1v1h-1zM9,8h1v1h-1zM11,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM16,8h1v1h-1zM17,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM25,8h1v1h-1zM31,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM25,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM28,9h1v1h-1zM29,9h1v1h-1zM30,9h1v1h-1zM31,9h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM17,10h1v1h-1zM18,10h1v1h-1zM19,10h1v1h-1zM22,10h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM16,11h1v1h-1zM19,11h1v1h-1zM23,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM30,11h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM8,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM16,12h1v1h-1zM17,12h1v1h-1zM19,12h1v1h-1zM21,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM30,12h1v1h-1zM31,12h1v1h-1zM5,13h1v1h-1zM6,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM15,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM31,13h1v1h-1zM4,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM17,14h1v1h-1zM19,14h1v1h-1zM21,14h1v1h-1zM22,14h1v1h-1zM23,14h1v1h-1zM24,14h1v1h-1zM28,14h1v1h-1zM30,14h1v1h-1zM31,14h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM6,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM12,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM26,15h1v1h-1zM28,15h1v1h-1zM31,15h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM25,16h1v1h-1zM27,16h1v1h-1zM29,16h1v1h-1zM31,16h1v1h-1zM4,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM12,17h1v1h-1zM14,17h1v1h-1zM15,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM23,17h1v1h-1zM25,17h1v1h-1zM27,17h1v1h-1zM31,17h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM12,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM19,18h1v1h-1zM25,18h1v1h-1zM26,18h1v1h-1zM28,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM3,19h1v1h-1zM6,19h1v1h-1zM9,19h1v1h-1zM10,19h1v1h-1zM11,19h1v1h-1zM13,19h1v1h-1zM14,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM20,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM30,19h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM8,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM27,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM31,20h1v1h-1zM5,21h1v1h-1zM9,21h1v1h-1zM11,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM18,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM23,21h1v1h-1zM26,21h1v1h-1zM28,21h1v1h-1zM31,21h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM13,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM19,22h1v1h-1zM22,22h1v1h-1zM28,22h1v1h-1zM3,23h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM8,23h1v1h-1zM9,23h1v1h-1zM12,23h1v1h-1zM13,23h1v1h-1zM14,23h1v1h-1zM16,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM23,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM26,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM30,23h1v1h-1zM11,24h1v1h-1zM14,24h1v1h-1zM20,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM27,24h1v1h-1zM29,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM5,25h1v1h-1zM6,25h1v1h-1zM7,25h1v1h-1zM8,25h1v1h-1zM9,25h1v1h-1zM11,25h1v1h-1zM12,25h1v1h-1zM13,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM17,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM25,25h1v1h-1zM27,25h1v1h-1zM31,25h1v1h-1zM3,26h1v1h-1zM9,26h1v1h-1zM11,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM30,26h1v1h-1zM3,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM7,27h1v1h-1zM9,27h1v1h-1zM11,27h1v1h-1zM13,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM19,27h1v1h-1zM20,27h1v1h-1zM22,27h1v1h-1zM23,27h1v1h-1zM24,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM27,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM3,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM9,28h1v1h-1zM16,28h1v1h-1zM21,28h1v1h-1zM26,28h1v1h-1zM30,28h1v1h-1zM3,29h1v1h-1zM5,29h1v1h-1zM6,29h1v1h-1zM7,29h1v1h-1zM9,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM14,29h1v1h-1zM15,29h1v1h-1zM17,29h1v1h-1zM18,29h1v1h-1zM21,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM24,29h1v1h-1zM28,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM3,30h1v1h-1zM9,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM23,30h1v1h-1zM26,30h1v1h-1zM28,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM3,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM7,31h1v1h-1zM8,31h1v1h-1zM9,31h1v1h-1zM12,31h1v1h-1zM13,31h1v1h-1zM15,31h1v1h-1zM18,31h1v1h-1zM19,31h1v1h-1zM23,31h1v1h-1zM25,31h1v1h-1zM27,31h1v1h-1zM28,31h1v1h-1zM30,31h1v1h-1z"/></svg>
+              </div>
+
+              <div class="mt-4">
+                <a href="https://azd.thamdee.com" target="_blank" rel="noopener noreferrer"
+                   class="text-lg font-bold text-[#0f294a] hover:text-amber-700 transition">
+                  https://azd.thamdee.com
+                </a>
+                <p class="text-xs text-slate-500 mt-0.5">เปิดใช้งานได้ทันทีบนโทรศัพท์มือถือ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- แถบล่างสไลด์ -->
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+          <span>ฝ่ายเลขานุการฯ สำนักงานศึกษาธิการจังหวัดพระนครศรีอยุธยา | โทร. 0 3538 7405 ต่อ 12</span>
+          <span>สไลด์ 4 / 4</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== Speaker Notes Drawer (กด N เพื่อเปิด/ปิด) ==================== -->
+  <aside id="speaker-notes-drawer"
+         class="no-print hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-40 w-[94vw] max-w-4xl bg-[#091a32]/95 backdrop-blur-md text-slate-100 rounded-2xl border border-amber-400/30 shadow-2xl p-4 sm:p-5">
+    <div class="flex items-center justify-between gap-3 pb-2 mb-2.5 border-b border-white/15">
+      <div class="flex items-center gap-2 text-amber-300 font-bold text-sm">
+        <i data-lucide="mic" class="w-4 h-4"></i>
+        <span id="notes-title">สคริปต์ผู้พูด (Speaker Notes)</span>
+      </div>
+      <button id="btn-close-notes" type="button" class="text-slate-300 hover:text-white p-1 rounded-lg hover:bg-white/10 transition" title="ปิดสคริปต์ (N)">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div id="notes-body" class="text-xs sm:text-sm text-slate-200 leading-relaxed max-h-48 overflow-y-auto pr-1 space-y-2"></div>
+  </aside>
+
+  <!-- ==================== Floating Bottom Control Bar ==================== -->
+  <nav class="no-print fixed bottom-3 left-1/2 -translate-x-1/2 z-50 bg-[#091a32]/85 hover:bg-[#091a32]/95 backdrop-blur-md text-white px-3 py-2 rounded-2xl border border-white/15 shadow-2xl flex items-center gap-1.5 sm:gap-2 transition-opacity">
+    <!-- ย้อนกลับ -->
+    <button id="btn-prev" type="button"
+            class="p-2 rounded-xl hover:bg-white/15 disabled:opacity-35 transition" title="สไลด์ก่อนหน้า (←)">
+      <i data-lucide="chevron-left" class="w-4 h-4"></i>
+    </button>
+
+    <!-- ตัวบอกเลขสไลด์ -->
+    <div class="px-2.5 text-xs sm:text-sm font-semibold tabular-nums select-none">
+      <span id="slide-counter">1 / 4</span>
+    </div>
+
+    <!-- ถัดไป -->
+    <button id="btn-next" type="button"
+            class="p-2 rounded-xl hover:bg-white/15 disabled:opacity-35 transition" title="สไลด์ถัดไป (→ หรือ Space)">
+      <i data-lucide="chevron-right" class="w-4 h-4"></i>
+    </button>
+
+    <div class="w-px h-5 bg-white/20 mx-0.5"></div>
+
+    <!-- เปิดเว็บจริง -->
+    <a href="https://azd.thamdee.com" target="_blank" rel="noopener noreferrer"
+       class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-300 text-xs font-semibold transition"
+       title="เปิดหน้าเว็บจริง azd.thamdee.com ในแท็บใหม่">
+      <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+      <span class="hidden sm:inline">azd.thamdee.com</span>
+    </a>
+
+    <!-- ปุ่มเปิด/ปิดสคริปต์ผู้พูด (N) -->
+    <button id="btn-notes" type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-white/15 text-slate-200 text-xs font-medium transition"
+            title="เปิด/ปิดสคริปต์ผู้พูด (กด N)">
+      <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+      <span class="hidden md:inline">สคริปต์ (N)</span>
+    </button>
+
+    <!-- ปุ่มพิมพ์เป็น PDF แนวนอน -->
+    <button id="btn-print" type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-white/15 text-slate-200 text-xs font-medium transition"
+            title="พิมพ์หรือบันทึกเป็น PDF แนวนอน">
+      <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+      <span class="hidden md:inline">PDF</span>
+    </button>
+
+    <!-- ปุ่มฉายเต็มจอ (F) -->
+    <button id="btn-fullscreen" type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition"
+            title="ฉายเต็มจอ / ออกจากเต็มจอ (กด F)">
+      <i id="fullscreen-icon" data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+      <span class="hidden sm:inline" id="fullscreen-label">ฉายเต็มจอ</span>
+    </button>
+  </nav>
+
+  <!-- ==================== Presentation Logic ==================== -->
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide-panel"));
+      const totalSlides = slides.length;
+      let currentSlide = 1;
+
+      // สคริปต์ผู้พูดประจำแต่ละสไลด์ (Speaker Notes)
+      const SPEAKER_NOTES = {
+        1: {
+          title: "สไลด์ที่ 1: บทพูดเปิดประเด็นและที่มา (30 วินาที)",
+          html: `
+            <p>“กราบเรียนท่านประธาน (ผู้ว่าราชการจังหวัด / รองผู้ว่าราชการจังหวัดพระนครศรีอยุธยา) และคณะกรรมการทุกท่านครับ</p>
+            <p>เพื่อให้การขับเคลื่อนโครงการ <strong>Thailand Zero Dropout จังหวัดพระนครศรีอยุธยา</strong> ตามคำสั่งจังหวัดฯ ที่ 7505/2569 ลงวันที่ 30 พฤศจิกายน 2569 เกิดผลเป็นรูปธรรม โปร่งใส และเชื่อมโยงการทำงานทั้ง 16 อำเภอได้ในจุดเดียว จึงได้จัดทำ <strong>เว็บไซต์ศูนย์กลางข้อมูลและรับแจ้งเบาะแสจังหวัดพระนครศรีอยุธยา</strong> ขึ้นที่ <strong>azd.thamdee.com</strong> ซึ่งเปิดใช้งานง่ายทั้งบนคอมพิวเตอร์และโทรศัพท์มือถือ และไม่มีภาระค่าใช้จ่ายด้านการเช่าเซิร์ฟเวอร์ครับ”</p>
+          `
+        },
+        2: {
+          title: "สไลด์ที่ 2: บทพูดสาธิต 4 ความสามารถหลักบนหน้าจอจริง (2.5 นาที)",
+          html: `
+            <p><strong>1. แดชบอร์ด 16 อำเภอ:</strong> เชื่อมข้อมูลตรงจาก Google Sheets กลาง เมื่ออัปเดตตัวเลขรายเดือน KPI กราฟเปรียบเทียบ 16 อำเภอ และ 4 เส้นทางการเรียนรู้จะอัปเดตอัตโนมัติทันที</p>
+            <p><strong>2. พิมพ์สรุปผู้บริหาร (A4):</strong> <em>(คลิกเปิดเว็บจริงแล้วกดปุ่ม “พิมพ์สรุปผู้บริหาร (A4)”)</em> จัดหน้าเอกสารทางการ A4 พร้อมหัวกระดาษ กราฟ และตาราง 16 อำเภอในคลิกเดียว</p>
+            <p><strong>3. ระบบแจ้งพบเด็กนอกระบบ (CMS):</strong> <em>(กดปุ่ม “แจ้งพบเด็กนอกระบบ”)</em> ปฏิบัติตาม PDPA ไม่เก็บชื่อ-สกุลจริง ออกรหัสเคส <code>AYA-01-70-001</code> บันทึกชีตหลังบ้านส่วนตัวและส่งอีเมลแจ้งฝ่ายเลขานุการทันที (เคสสีแดงติดป้ายด่วนพิเศษ 24–72 ชม.)</p>
+            <p><strong>4. คลังยุทธศาสตร์และพื้นที่ต้นแบบ:</strong> รวมแผนปีงบฯ 2570 คู่มือ CMS คณะกรรมการ 37 ตำแหน่ง และปุ่มปรับขนาดตัวอักษร (ก- / ก / ก+)</p>
+          `
+        },
+        3: {
+          title: "สไลด์ที่ 3: ประเด็นความมั่นใจด้าน PDPA และ Q&A สำคัญ",
+          html: `
+            <p><strong>ประเด็นย้ำความมั่นใจ:</strong> หน้าเว็บสาธารณะเผยแพร่เฉพาะ <strong>สถิติภาพรวม 16 อำเภอ</strong> ปลอดข้อมูลส่วนบุคคลเด็ก 100% ส่วนแบบฟอร์มรับแจ้งเบาะแสแยกเก็บลง Google Sheets หลังบ้านแบบจำกัดสิทธิ์เฉพาะเจ้าหน้าที่</p>
+            <p><strong>Q&A ค่าใช้จ่าย:</strong> งบประมาณค่าเซิร์ฟเวอร์ 0 บาท (GitHub Pages + Google Workspace) อัปเดตตัวเลขรายเดือนผ่าน Google Sheets ได้ทันทีโดยไม่ต้องแก้โค้ด และพร้อมต่อยอดแจ้งเตือนกลุ่ม LINE ในระยะถัดไป</p>
+          `
+        },
+        4: {
+          title: "สไลด์ที่ 4: ข้อเสนอ 3 ข้อเพื่อขอมติที่ประชุม และเชิญสแกน QR Code (1.5 นาที)",
+          html: `
+            <p>“ในการนี้ ขอเสนอต่อที่ประชุมพิจารณาให้ความเห็นชอบ 3 ประเด็นครับ: <strong>(1)</strong> เห็นชอบให้ใช้เว็บไซต์ <strong>azd.thamdee.com</strong> เป็นศูนย์กลางข้อมูลและรับแจ้งเบาะแสของจังหวัด <strong>(2)</strong> มอบหมายฝ่ายเลขานุการและทั้ง 16 อำเภออัปเดตตัวเลขจริงในฐานข้อมูลกลางภายในวันที่ 25 ของทุกเดือน และ <strong>(3)</strong> กำหนดอีเมลทางการของฝ่ายเลขานุการเพื่อรับการแจ้งเตือนเคส CMS”</p>
+            <p>“ขอเรียนเชิญท่านประธานและคณะกรรมการทุกท่านสแกน <strong>QR Code บนหน้าจอ</strong> เพื่อทดลองเปิดหน้าเว็บจริงบนมือถือไปพร้อมกันได้เลยครับ หากมีข้อเสนอแนะเพิ่มเติมยินดีรับไปปรับปรุงทันที ขอบคุณครับ”</p>
+          `
+        }
+      };
+
+      const counterEl = document.getElementById("slide-counter");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnNotes = document.getElementById("btn-notes");
+      const btnCloseNotes = document.getElementById("btn-close-notes");
+      const btnPrint = document.getElementById("btn-print");
+      const btnFullscreen = document.getElementById("btn-fullscreen");
+      const fullscreenLabel = document.getElementById("fullscreen-label");
+      const notesDrawer = document.getElementById("speaker-notes-drawer");
+      const notesTitle = document.getElementById("notes-title");
+      const notesBody = document.getElementById("notes-body");
+
+      function updateSlide(index) {
+        currentSlide = Math.max(1, Math.min(totalSlides, index));
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle("active", idx + 1 === currentSlide);
+        });
+        counterEl.textContent = `${currentSlide} / ${totalSlides}`;
+        btnPrev.disabled = currentSlide === 1;
+        btnNext.disabled = currentSlide === totalSlides;
+
+        // อัปเดตเนื้อหา Speaker Notes ตามสไลด์ปัจจุบัน
+        const note = SPEAKER_NOTES[currentSlide];
+        if (note) {
+          notesTitle.textContent = note.title;
+          notesBody.innerHTML = note.html;
+        }
+      }
+
+      function toggleNotes() {
+        const isHidden = notesDrawer.classList.toggle("hidden");
+        btnNotes.classList.toggle("bg-amber-500", !isHidden);
+        btnNotes.classList.toggle("text-[#091a32]", !isHidden);
+      }
+
+      function toggleFullscreen() {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+          } else {
+            document.exitFullscreen();
+          }
+        } catch (err) {
+          console.warn("Fullscreen API not supported:", err);
+        }
+      }
+
+      document.addEventListener("fullscreenchange", () => {
+        const isFs = Boolean(document.fullscreenElement);
+        fullscreenLabel.textContent = isFs ? "ออกเต็มจอ" : "ฉายเต็มจอ";
+      });
+
+      // ปุ่มควบคุม
+      btnPrev.addEventListener("click", () => updateSlide(currentSlide - 1));
+      btnNext.addEventListener("click", () => updateSlide(currentSlide + 1));
+      btnNotes.addEventListener("click", toggleNotes);
+      btnCloseNotes.addEventListener("click", toggleNotes);
+      btnPrint.addEventListener("click", () => window.print());
+      btnFullscreen.addEventListener("click", toggleFullscreen);
+
+      // คีย์บอร์ด: ลูกศร ซ้าย/ขวา, Spacebar, เลข 1-4, F (Fullscreen), N (Notes)
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+
+        if (e.key === "ArrowRight" || e.key === " ") {
+          e.preventDefault();
+          updateSlide(currentSlide + 1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          updateSlide(currentSlide - 1);
+        } else if (["1", "2", "3", "4"].includes(e.key)) {
+          updateSlide(Number(e.key));
+        } else if (e.key.toLowerCase() === "f") {
+          e.preventDefault();
+          toggleFullscreen();
+        } else if (e.key.toLowerCase() === "n") {
+          e.preventDefault();
+          toggleNotes();
+        } else if (e.key === "Escape" && !notesDrawer.classList.contains("hidden")) {
+          toggleNotes();
+        }
+      });
+
+      // รองรับ Touch Swipe บนมือถือและแท็บเล็ต
+      let touchStartX = 0;
+      let touchEndX = 0;
+      const stage = document.getElementById("deck-stage");
+
+      stage.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      stage.addEventListener("touchend", (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) {
+            updateSlide(currentSlide + 1); // ปัดซ้าย -> สไลด์ถัดไป
+          } else {
+            updateSlide(currentSlide - 1); // ปัดขวา -> สไลด์ก่อนหน้า
+          }
+        }
+      }, { passive: true });
+
+      // เริ่มต้นสไลด์ที่ 1 และเรนเดอร์ไอคอน
+      updateSlide(1);
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    })();
+  </script>
+</body>
+</html>
