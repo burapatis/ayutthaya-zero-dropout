@@ -909,6 +909,7 @@
       populateDistrictSelect();
       initModalsAndNav();
       initPrintExecutiveBrief();
+      loadDistrictsFromGoogleSheets();
 
       if (window.lucide) {
         lucide.createIcons();
@@ -1560,6 +1561,125 @@
         </tr>
       `;
     }
+
+/* ---------------- 11. ดึงข้อมูล 16 อำเภอสดจาก Google Sheets CSV ---------------- */
+async function loadDistrictsFromGoogleSheets() {
+  const csvUrl = SITE_CONFIG.googleSheetsCsvUrl;
+  const badge = document.getElementById("data-status-badge");
+
+  // หากยังไม่ได้ใส่ลิงก์ CSV ให้ใช้ข้อมูลใน DISTRICTS_DATA ตามปกติ
+  if (!csvUrl || !csvUrl.startsWith("https://")) return;
+
+  if (badge) {
+    badge.textContent = "กำลังซิงก์ข้อมูลล่าสุดจาก Google Sheets...";
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 6000); // ตัดการเชื่อมต่อหากเกิน 6 วินาที
+
+  try {
+    // เติมพารามิเตอร์ป้องกันเบราว์เซอร์จำค่าแคชเก่า
+    const cacheBustUrl = csvUrl + (csvUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+    const res = await fetch(cacheBustUrl, { signal: controller.signal });
+    clearTimeout(timeoutId);
+
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const rawText = await res.text();
+    const updatedCount = parseAndApplyDistrictCsv(rawText);
+
+    if (updatedCount > 0) {
+      SITE_CONFIG.isMockData = false;
+      const nowStr = new Date().toLocaleString("th-TH", {
+        day: "numeric",
+        month: "short",
+        year: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      SITE_CONFIG.lastUpdated = `${nowStr} น.`;
+
+      // วาด KPI, กราฟ และตารางพิมพ์ A4 ใหม่ด้วยข้อมูลสด
+      renderDashboardKPIs();
+      renderCharts();
+      if (typeof preparePrintExecutiveBrief === "function") {
+        preparePrintExecutiveBrief();
+      }
+
+      if (badge) {
+        badge.textContent = `ข้อมูลสดจาก Google Sheets (${updatedCount}/16 อำเภอ) • อัปเดต ${SITE_CONFIG.lastUpdated}`;
+        badge.className = "inline-block text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 mb-2";
+      }
+    } else {
+      throw new Error("ไม่พบแถวข้อมูลรหัส AYA-01 ถึง AYA-16 ในไฟล์ CSV");
+    }
+  } catch (err) {
+    clearTimeout(timeoutId);
+    console.warn("CSV Sync Fallback:", err);
+    if (badge) {
+      badge.textContent = `ข้อมูลสำรองในระบบ (ออฟไลน์) • อัปเดต ${SITE_CONFIG.lastUpdated}`;
+    }
+  }
+}
+
+// แปลงข้อความ CSV (รองรับภาษาไทย UTF-8 BOM และตัวเลขที่มีเครื่องหมายลูกน้ำ เช่น "1,240")
+function parseAndApplyDistrictCsv(csvText) {
+  const cleanText = csvText.replace(/^\uFEFF/, "").trim();
+  const lines = cleanText.split(/\r?\n/);
+  const cols = SITE_CONFIG.csvColumns;
+  let matched = 0;
+
+  lines.forEach((line) => {
+    if (!line.trim()) return;
+    const cells = splitCsvLine(line);
+    const rowCode = (cells[cols.code] || "").trim().toUpperCase();
+    const rowName = (cells[cols.name] || "").replace(/^อำเภอ/, "").trim();
+
+    // จับคู่เฉพาะ 16 อำเภอที่มีอยู่จริง (ข้ามแถวหัวตารางและแถวรวมทั้งจังหวัดโดยอัตโนมัติ)
+    const district = DISTRICTS_DATA.find(
+      (d) => d.code === rowCode || (rowName && d.name === rowName)
+    );
+
+    if (district) {
+      district.target   = toCleanNumber(cells[cols.target]);
+      district.verified = toCleanNumber(cells[cols.verified]);
+      district.cms      = toCleanNumber(cells[cols.cms]);
+      district.returned = toCleanNumber(cells[cols.returned]);
+      district.retained = toCleanNumber(cells[cols.retained]);
+      district.sandbox  = toCleanNumber(cells[cols.sandbox]);
+      matched++;
+    }
+  });
+
+  return matched;
+}
+
+function splitCsvLine(line) {
+  const result = [];
+  let current = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+    } else if (ch === "," && !inQuotes) {
+      result.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  result.push(current.trim());
+  return result;
+}
+
+function toCleanNumber(val) {
+  if (val === undefined || val === null) return 0;
+  const num = Number(String(val).replace(/,/g, "").replace(/%/g, "").trim());
+  return Number.isFinite(num) ? num : 0;
+}
+    
   </script>
 </body>
 </html>
