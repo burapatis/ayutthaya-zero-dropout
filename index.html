@@ -677,17 +677,17 @@
       cmsWebhookUrl: "https://script.google.com/macros/s/AKfycbwn5GjSZD1LiOHI8lFj0V3qo6I23b4v7W_Dj6mZaXe_3xru0CFDy-oJYmHWYFSNrLBzGA/exec",
       // 2. วางลิงก์เผยแพร่เฉพาะแท็บสรุป 16 อำเภอ (.csv) จาก Google Sheets (ลงท้ายด้วย output=csv)
       googleSheetsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTTXxqCn4zb8BvPifkoQnJo3qmziMPf1dA8WGExzzPT3cVYKYkZpQDiQOlm3TwVqAxmIcZ96ZVVC7_L/pub?gid=1&single=true&output=csv",
-      // ตำแหน่งคอลัมน์ในแท็บสรุป 16 อำเภอ (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7)
-      csvColumns: {
-        code: 0,     // คอลัมน์ A: รหัสอำเภอ (เช่น AYA-01)
-        name: 1,     // คอลัมน์ B: ชื่ออำเภอ
-        target: 2,   // คอลัมน์ C: เป้าหมายตั้งต้น (คน)
-        verified: 3, // คอลัมน์ D: ยืนยันตัวตนแล้ว (คน)
-        cms: 4,      // คอลัมน์ E: เปิดแผน CMS แล้ว (คน)
-        returned: 5, // คอลัมน์ F: กลับสู่การเรียนรู้/ฝึกอาชีพ (คน)
-        retained: 6, // คอลัมน์ G: คงอยู่ >= 6 เดือน (คน)
-        sandbox: 7   // คอลัมน์ H: พื้นที่ต้นแบบ (ตำบล)
-      }
+// กำหนดตำแหน่งคอลัมน์ให้ตรงกับแท็บ "กำกับติดตาม 16 อำเภอ" (นับเริ่มจาก A=0)
+  csvColumns: {
+    code: 0,      // คอลัมน์ A: รหัสอำเภอ (AYA-01)
+    name: 1,      // คอลัมน์ B: ชื่ออำเภอ
+    target: 2,    // คอลัมน์ C: เป้าหมายตั้งต้นในระบบ TZD (คน)
+    verified: 3,  // คอลัมน์ D: ยืนยันตัวตนแล้ว (คน)
+    cms: 7,       // คอลัมน์ H: เปิดแผน CMS แล้ว (คน)
+    returned: 11, // คอลัมน์ L: กลับสู่การเรียนรู้/ฝึกอาชีพ (คน)
+    retained: 13, // คอลัมน์ N: คงอยู่ต่อเนื่อง >= 6 เดือน (คน)
+    sandbox: 15   // คอลัมน์ P: พื้นที่ต้นแบบระดับตำบล (แห่ง)
+  }
     };
 
     // ข้อมูลรายอำเภอทั้ง 16 อำเภอ (แก้ตัวเลขตรงนี้ ยอดรวมจังหวัดและกราฟจะอัปเดตอัตโนมัติ)
