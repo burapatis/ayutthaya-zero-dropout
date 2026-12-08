@@ -677,6 +677,20 @@
       cmsWebhookUrl: "https://script.google.com/macros/s/AKfycbwn5GjSZD1LiOHI8lFj0V3qo6I23b4v7W_Dj6mZaXe_3xru0CFDy-oJYmHWYFSNrLBzGA/exec"
     };
 
+   // วางลิงก์ที่เผยแพร่เป็น .csv จากขั้นตอนที่ 1
+  googleSheetsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTTXxqCn4zb8BvPifkoQnJo3qmziMPf1dA8WGExzzPT3cVYKYkZpQDiQOlm3TwVqAxmIcZ96ZVVC7_L/pub?gid=1&single=true&output=csv",
+  // กำหนดตำแหน่งคอลัมน์ในแท็บสรุป 16 อำเภอ (A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7) 
+  csvColumns: {
+    code: 0,     // คอลัมน์ A: รหัสอำเภอ (เช่น AYA-01)
+    name: 1,     // คอลัมน์ B: ชื่ออำเภอ
+    target: 2,   // คอลัมน์ C: เป้าหมายตั้งต้น (คน)
+    verified: 3, // คอลัมน์ D: ยืนยันตัวตนแล้ว (คน)
+    cms: 4,      // คอลัมน์ E: เปิดแผน CMS แล้ว (คน)
+    returned: 5, // คอลัมน์ F: กลับสู่การเรียนรู้/ฝึกอาชีพ (คน)
+    retained: 6, // คอลัมน์ G: คงอยู่ >= 6 เดือน (คน)
+    sandbox: 7   // คอลัมน์ H: พื้นที่ต้นแบบ (ตำบล)
+  }
+};  
     // ข้อมูลรายอำเภอทั้ง 16 อำเภอ (แก้ตัวเลขตรงนี้ ยอดรวมจังหวัดและกราฟจะอัปเดตอัตโนมัติ)
     const DISTRICTS_DATA = [
       { code: "AYA-01", name: "พระนครศรีอยุธยา", target: 240, verified: 232, cms: 226, returned: 192, retained: 165, sandbox: 2 },
