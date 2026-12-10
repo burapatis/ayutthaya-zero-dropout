@@ -154,6 +154,7 @@
       #cms,
       #innovations,
       #committee,
+      #legal,
       #faq,
       #documents,
       section.hero-bg {
@@ -244,14 +245,14 @@
           <div class="font-bold text-[#0f294a] text-base">Ayutthaya Zero Dropout</div>
           <div class="text-xs text-amber-700 font-medium">จังหวัดพระนครศรีอยุธยา</div>
         </div>
-      </a>
-      <!-- Desktop Menu (7 Sections) -->
-      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-700" aria-label="เมนูหลัก">
+      <!-- Desktop Menu (8 Sections) -->
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium text-slate-700" aria-label="เมนูหลัก">
         <a href="#dashboard" class="hover:text-[#0f294a] transition">สถานการณ์จังหวัด</a>
         <a href="#strategy" class="hover:text-[#0f294a] transition">แผนยุทธศาสตร์/KPI</a>
         <a href="#cms" class="hover:text-[#0f294a] transition">ระบบช่วยรายกรณี</a>
         <a href="#innovations" class="hover:text-[#0f294a] transition">พื้นที่ต้นแบบ</a>
         <a href="#committee" class="hover:text-[#0f294a] transition">คณะกรรมการ</a>
+        <a href="#legal" class="hover:text-[#0f294a] transition">กฎหมายที่ต้องรู้</a>
         <a href="#faq" class="hover:text-[#0f294a] transition">คำถามที่พบบ่อย</a>
         <a href="#documents" class="hover:text-[#0f294a] transition">คลังเอกสาร</a>
       </nav>
@@ -275,6 +276,7 @@
       <a href="#cms" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">ระบบช่วยเหลือรายกรณี (CMS)</a>
       <a href="#innovations" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">คลังนวัตกรรมและพื้นที่ต้นแบบ</a>
       <a href="#committee" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">โครงสร้างคณะกรรมการ (37 ตำแหน่ง)</a>
+      <a href="#legal" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">กฎหมายและสิทธิที่ต้องรู้ (8 ฉบับ)</a>
       <a href="#faq" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">คำถามที่พบบ่อย (Q&amp;A)</a>
       <a href="#documents" class="block py-2 px-2 rounded-lg text-slate-700 hover:bg-slate-50">คลังเอกสารและฐานข้อมูล</a>
     </div>
@@ -567,6 +569,49 @@
       </div>
       <div id="committee-tabs" class="flex flex-wrap gap-2 mb-6"></div>
       <div id="committee-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 9.2 Legal & Rights Guide (8 Key Laws) ==================== -->
+  <section id="legal" class="py-16 px-4 bg-white border-b border-slate-200 no-print">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-900 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full mb-2">
+            <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+            Legal &amp; Rights Guide
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0f294a]">กฎหมายและสิทธิสำคัญที่ผู้เกี่ยวข้องต้องรู้</h2>
+          <p class="text-slate-600 text-sm mt-1">สรุปหลักปฏิบัติ (Do's &amp; Don'ts) เพื่อคุ้มครองสิทธิเด็ก อำนาจหน้าที่ทีมปฏิบัติงาน 16 อำเภอ และมาตรฐานความปลอดภัยข้อมูล</p>
+        </div>
+
+        <!-- ปุ่มกรองตามกลุ่มเป้าหมาย -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="กรองกฎหมายตามกลุ่มเป้าหมาย">
+          <button type="button" data-legal-filter="all" class="filter-btn active px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700">
+            ทั้งหมด (8)
+          </button>
+          <button type="button" data-legal-filter="rights" class="filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700">
+            สิทธิเด็กและผู้ปกครอง
+          </button>
+          <button type="button" data-legal-filter="staff" class="filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700">
+            อำนาจหน้าที่ครู / อปท. / ทีม CMS
+          </button>
+          <button type="button" data-legal-filter="pdpa_labor" class="filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700">
+            PDPA และแรงงานเยาวชน
+          </button>
+        </div>
+      </div>
+
+      <!-- การ์ดกฎหมาย 8 ฉบับ -->
+      <div id="legal-grid" class="grid md:grid-cols-2 gap-5"></div>
+
+      <!-- หมายเหตุเตือนใจด้านล่าง -->
+      <div class="mt-6 bg-amber-50/80 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3 text-xs sm:text-sm text-amber-950">
+        <i data-lucide="shield-alert" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+        <div>
+          <strong>ข้อพึงระวังสำคัญสำหรับทุกภาคส่วน:</strong> ข้อมูลด้านบนเป็นการสรุปสาระสำคัญเพื่อความเข้าใจเบื้องต้นในการปฏิบัติงานภาคสนาม หากมีกรณีพิพาทหรือเคสวิกฤตที่เกี่ยวข้องกับคดีความ การคุ้มครองสวัสดิภาพเด็ก หรือสิทธิแรงงาน โปรดประสาน <strong>พมจ.พระนครศรีอยุธยา, ยุติธรรมจังหวัด, แรงงานจังหวัด</strong> หรือฝ่ายเลขานุการฯ โทร. <strong>0 3538 7405 ต่อ 12</strong>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -902,6 +947,98 @@
       }
     ];
 
+    // กฎหมายและมติสำคัญ 8 ฉบับที่ผู้เกี่ยวข้องต้องรับรู้และถือปฏิบัติ
+    const LEGAL_FRAMEWORK_DATA = [
+      {
+        id: 1,
+        tags: ["rights", "staff"],
+        groupLabel: "สิทธิการศึกษาภาคบังคับ",
+        badgeClass: "bg-blue-50 text-blue-900 border border-blue-200",
+        icon: "book-marked",
+        title: "พ.ร.บ. การศึกษาภาคบังคับ พ.ศ. 2545",
+        summary: "กำหนดให้เด็กอายุย่างเข้าปีที่ 7 จนถึงย่างเข้าปีที่ 16 ต้องได้รับการศึกษาภาคบังคับ (9 ปี)",
+        dos: "ผู้ปกครองต้องส่งเด็กเข้าเรียน และ อปท./เขตพื้นที่ฯ มีหน้าที่จัดทำบัญชีรายชื่อ ติดตาม และช่วยเหลือเด็กไม่ให้หลุดระบบ",
+        donts: "ไม่ปล่อยปละละเลยเมื่อพบเด็กในวัยเรียนภาคบังคับหลุดจากโรงเรียนโดยไม่เข้าสู่กระบวนการติดตามช่วยเหลือ"
+      },
+      {
+        id: 2,
+        tags: ["rights", "staff"],
+        groupLabel: "สิทธิการศึกษา 3 รูปแบบ",
+        badgeClass: "bg-blue-50 text-blue-900 border border-blue-200",
+        icon: "graduation-cap",
+        title: "พ.ร.บ. การศึกษาแห่งชาติ พ.ศ. 2542 (และที่แก้ไขเพิ่มเติม)",
+        summary: "รับรองสิทธิการศึกษาขั้นพื้นฐานไม่น้อยกว่า 12 ปีโดยไม่เก็บค่าใช้จ่าย พร้อมรองรับการศึกษา 3 รูปแบบ (ในระบบ นอกระบบ ตามอัธยาศัย) และการเทียบโอน",
+        dos: "สถานศึกษาจัดโมเดล 1 โรงเรียน 3 รูปแบบได้ และครอบครัว/ชุมชน/สถานประกอบการมีสิทธิจัดการศึกษา (มาตรา 12 เช่น Home School หรือศูนย์การเรียน)",
+        donts: "ไม่จำกัดทางเลือกการเรียนรู้ไว้เฉพาะห้องเรียนปกติจนเด็กที่มีข้อจำกัดด้านชีวิตต้องออกจากระบบ"
+      },
+      {
+        id: 3,
+        tags: ["rights", "staff"],
+        groupLabel: "การเรียนรู้ยืดหยุ่น & Credit Bank",
+        badgeClass: "bg-blue-50 text-blue-900 border border-blue-200",
+        icon: "layers",
+        title: "พ.ร.บ. ส่งเสริมการเรียนรู้ พ.ศ. 2566 (สกร.)",
+        summary: "ยกระดับการเรียนรู้ตลอดชีวิต การเรียนรู้เพื่อคุณวุฒิตามระดับ และระบบธนาคารหน่วยกิต (Credit Bank)",
+        dos: "ทีม CMS เชื่อมเด็กและเยาวชนที่ติดข้อจำกัดด้านเวลาหรือต้องทำงาน เข้าสู่การเรียนยืดหยุ่นและสะสมหน่วยกิตกับ สกร. เพื่อรับวุฒิการศึกษา",
+        donts: "ไม่ปล่อยให้การเรียนที่ค้างไว้สูญเปล่า ควรใช้กลไกเทียบโอนและสะสมหน่วยกิตต่อยอดวุฒิ"
+      },
+      {
+        id: 4,
+        tags: ["rights", "staff"],
+        groupLabel: "Education for All (รหัส G)",
+        badgeClass: "bg-emerald-50 text-emerald-800 border border-emerald-200",
+        icon: "user-check",
+        title: "มติ ครม. 5 ก.ค. 2548 และระเบียบ ศธ. ว่าด้วยหลักฐานรับนักเรียนฯ",
+        summary: "รับรองสิทธิเด็กทุกคนที่อาศัยอยู่ในประเทศไทย แม้ไม่มีหลักฐานทางทะเบียนราษฎรหรือไม่มีสัญชาติไทย ให้มีสิทธิเข้าเรียนได้ทุกคน",
+        dos: "สถานศึกษาออกรหัสประจำตัวผู้เรียน (รหัส G) เพื่อรับเงินอุดหนุนรายหัวและดูแลสิทธิประโยชน์ทางการศึกษาเท่าเทียมเด็กทั่วไป",
+        donts: "ห้ามสถานศึกษาปฏิเสธการรับเด็กเข้าเรียนด้วยเหตุไม่มีสูติบัตร ทะเบียนบ้าน หรือเอกสารทะเบียนราษฎร"
+      },
+      {
+        id: 5,
+        tags: ["rights", "staff", "pdpa_labor"],
+        groupLabel: "การคุ้มครองสวัสดิภาพเด็ก",
+        badgeClass: "bg-rose-50 text-rose-800 border border-rose-200",
+        icon: "shield",
+        title: "พ.ร.บ. คุ้มครองเด็ก พ.ศ. 2546",
+        summary: "ยึดประโยชน์สูงสุดของเด็ก (Best Interests of the Child) คุ้มครองเด็กที่เสี่ยงถูกทารุณกรรม ทอดทิ้ง หรืออยู่ในสภาพยากลำบาก",
+        dos: "เมื่อพบเคสสีแดง (วิกฤต) ต้องเร่งแจ้งพนักงานเจ้าหน้าที่ (พมจ. / บ้านพักเด็กฯ / ตำรวจ) เข้าคุ้มครองภายใน 24–72 ชม.",
+        donts: "ห้ามเผยแพร่ชื่อ ภาพ หรือข้อมูลที่ทำให้ระบุตัวตนเด็กจนเกิดความเสียหายหรือถูกตีตรา (มาตรา 27)"
+      },
+      {
+        id: 6,
+        tags: ["staff", "pdpa_labor"],
+        groupLabel: "ความปลอดภัยข้อมูล (PDPA)",
+        badgeClass: "bg-amber-50 text-amber-900 border border-amber-200",
+        icon: "lock",
+        title: "พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)",
+        summary: "คุ้มครองข้อมูลส่วนบุคคลและข้อมูลอ่อนไหวของเด็กและเยาวชน (สุขภาพ ฐานะครอบครัว ประวัติความเสี่ยง)",
+        dos: "เก็บข้อมูลเท่าที่จำเป็น ขอความยินยอมผู้ปกครองก่อนส่งต่อเคส และใช้รหัสเคส (Case ID) แทนชื่อจริงในระบบติดตาม",
+        donts: "ห้ามแชร์ไฟล์รายชื่อเด็ก รูปถ่าย หรือข้อมูลส่วนตัวของครอบครัวลงในเว็บไซต์สาธารณะหรือกลุ่มแชททั่วไป"
+      },
+      {
+        id: 7,
+        tags: ["rights", "pdpa_labor"],
+        groupLabel: "Learn to Earn & แรงงานเยาวชน",
+        badgeClass: "bg-amber-50 text-amber-900 border border-amber-200",
+        icon: "briefcase",
+        title: "พ.ร.บ. คุ้มครองแรงงาน พ.ศ. 2541 (หมวดการใช้แรงงานเด็ก)",
+        summary: "กรอบกฎหมายสำคัญสำหรับการฝึกอาชีพและการจ้างงานเยาวชนในโครงการสร้างรายได้ระหว่างเรียน (Learn to Earn)",
+        dos: "เยาวชนอายุ 15–18 ปี ทำงานหรือฝึกอาชีพได้ภายใต้เงื่อนไขความปลอดภัย โดยนายจ้างต้องแจ้งพนักงานตรวจแรงงานตามกฎหมาย",
+        donts: "ห้ามจ้างเด็กอายุต่ำกว่า 15 ปีทำงานเด็ดขาด และห้ามให้เยาวชนอายุต่ำกว่า 18 ปีทำงานอันตราย ล่วงเวลา หรือกะกลางคืน"
+      },
+      {
+        id: 8,
+        tags: ["staff"],
+        groupLabel: "ฐานอำนาจขับเคลื่อนจังหวัด",
+        badgeClass: "bg-indigo-50 text-indigo-900 border border-indigo-200",
+        icon: "landmark",
+        title: "พ.ร.บ. กสศ. 2561 + มติ ครม. 28 พ.ค. 67 + คำสั่งจังหวัดฯ ที่ 7505/2569",
+        summary: "กำหนดให้ Thailand Zero Dropout เป็นวาระสำคัญระดับชาติ พร้อมแต่งตั้งคณะกรรมการพหุภาคีจังหวัดพระนครศรีอยุธยา 37 ตำแหน่ง",
+        dos: "ใช้เป็นฐานอำนาจในการบูรณาการฐานข้อมูล TZD และงบประมาณพหุภาคี (กสศ., อบจ., อปท., เอกชน) พร้อมรายงานผลประจำปี",
+        donts: "ไม่ทำงานแบบแยกส่วน ควรส่งต่อและเชื่อมโยงทรัพยากรผ่านกลไกคณะกรรมการจังหวัดและทีม CMS ทั้ง 16 อำเภอ"
+      }
+    ];
+
     // คำถามที่พบบ่อย (Q&A) 3 หมวด 10 ข้อ
     const FAQ_DATA = [
       {
@@ -1055,6 +1192,7 @@
       renderStrategySection();
       renderInnovations("all");
       renderCommitteeTabs();
+      initLegalSection();
       initFaqSection();
       renderDocuments();
       populateDistrictSelect();
@@ -1461,6 +1599,66 @@
 
       nav.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => showGroup(btn.getAttribute("data-committee-tab"))));
       showGroup(COMMITTEE_GROUPS[0].id);
+    }
+
+    /* ---------------- 7.2 กฎหมายและสิทธิสำคัญที่ผู้เกี่ยวข้องต้องรู้ ---------------- */
+    function initLegalSection() {
+      const filterBtns = document.querySelectorAll("[data-legal-filter]");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderLegalCards(btn.getAttribute("data-legal-filter"));
+        });
+      });
+      renderLegalCards("all");
+    }
+
+    function renderLegalCards(filter) {
+      const grid = document.getElementById("legal-grid");
+      if (!grid) return;
+
+      const items =
+        filter === "all"
+          ? LEGAL_FRAMEWORK_DATA
+          : LEGAL_FRAMEWORK_DATA.filter((item) => item.tags.includes(filter));
+
+      grid.innerHTML = items
+        .map(
+          (law) => `
+        <article class="bg-slate-50/70 rounded-2xl p-5 border border-slate-200 hover-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-[#0f294a] text-amber-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="${law.icon}" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${law.badgeClass}">${law.groupLabel}</span>
+              </div>
+              <span class="text-xs font-mono font-bold text-slate-400">#${String(law.id).padStart(2, "0")}</span>
+            </div>
+
+            <h3 class="font-bold text-[#0f294a] text-base sm:text-lg leading-snug mb-1.5">${law.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">${law.summary}</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 space-y-2 text-xs sm:text-sm">
+            <div class="flex items-start gap-2 text-emerald-900">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+              <span><strong>สิ่งที่ต้องปฏิบัติ:</strong> ${law.dos}</span>
+            </div>
+            <div class="flex items-start gap-2 text-rose-900">
+              <i data-lucide="ban" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+              <span><strong>ข้อห้าม/ข้อพึงระวัง:</strong> ${law.donts}</span>
+            </div>
+          </div>
+        </article>`
+        )
+        .join("");
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
     }
 
     /* ---------------- 7.5 คำถามที่พบบ่อย (Q&A Accordion) ---------------- */
